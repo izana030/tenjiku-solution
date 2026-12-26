@@ -1,0 +1,27 @@
+.status-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  line-height: 1.3;
+  color: var(--color-text-muted);
+}
+
+.status-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.status-pill__label {
+  font-weight: 600;
+}
+
+.status-pill--on .status-pill__dot { background: var(--color-success); box-shadow: 0 0 0 3px rgb(74 222 128 / 0.15); }
+.status-pill--on .status-pill__label { color: var(--color-success); }
+.status-pill--idle .status-pill__dot { background: transparent; border: 1.5px solid var(--color-text-subtle); }
+.status-pill--idle .status-pill__label { color: var(--color-text-muted); }
+.status-pill--alert .status-pill__dot { background: var(--color-warning); box-shadow: 0 0 0 3px rgb(251 191 36 / 0.18); }
+.status-pill--alert .status-pill__label { color: var(--color-warning); }
