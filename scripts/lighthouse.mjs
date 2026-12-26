@@ -1,5 +1,5 @@
 // Runs Lighthouse (mobile preset by default) against the production preview and
-// stores the raw reports plus a summary in docs/lighthouse/.
+// stores the raw reports plus a summary in docs/lighthouse/live/ or docs/lighthouse/local/.
 // Usage: node scripts/lighthouse.mjs [baseUrl=http://localhost:4173] [--desktop]
 import { mkdir, writeFile } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
@@ -9,7 +9,10 @@ import * as chromeLauncher from 'chrome-launcher';
 
 const base = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'http://localhost:4173';
 const desktop = process.argv.includes('--desktop');
-const pages = ['/', '/cihazlar', '/kontrol-paneli', '/iletisim', '/en', '/bilinmeyen-sayfa'];
+// On a real host the 404 page returns status 404, which Lighthouse refuses to audit (ERRORED_DOCUMENT_REQUEST),
+// so it is measured only against the local preview.
+const live = !base.startsWith('http://localhost');
+const pages = ['/', '/cihazlar', '/kontrol-paneli', '/iletisim', '/en', '/en/devices', '/en/dashboard', '/en/contact', ...(live ? [] : ['/bilinmeyen-sayfa'])];
 
 // Use the Chromium that Playwright installed inside node_modules when no Chrome exists.
 function findChrome() {
@@ -20,7 +23,7 @@ function findChrome() {
   return dir ? join(process.cwd(), root, dir, 'chrome-win64', 'chrome.exe') : undefined;
 }
 
-const outDir = join('docs', 'lighthouse');
+const outDir = join('docs', 'lighthouse', live ? 'live' : 'local');
 await mkdir(outDir, { recursive: true });
 const chrome = await chromeLauncher.launch({
   chromePath: findChrome(),

@@ -6,7 +6,10 @@ function trackErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text());
+    if (m.type() !== 'error') return;
+    // On a real host the 404 page is served with status 404, which Chrome logs for the document itself.
+    const ownDocument404 = m.text().includes('status of 404') && m.location().url === page.url();
+    if (!ownDocument404) errors.push(m.text());
   });
   return errors;
 }
