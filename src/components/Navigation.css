@@ -1,0 +1,89 @@
+.nav__list {
+  list-style: none;
+  display: flex;
+}
+
+/* Desktop bar */
+.nav--bar .nav__list {
+  gap: var(--space-1);
+}
+
+.nav--bar .nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.nav--bar .nav__link:hover {
+  color: var(--color-text);
+  background: rgb(23 32 51 / 0.7);
+}
+
+.nav--bar .nav__link[aria-current='page'] {
+  color: var(--color-text);
+}
+
+/* Active marker: a lit node under the label, the brand's "sensing" dot. */
+.nav--bar .nav__link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-cyan);
+  translate: -50% 0;
+  scale: 0 1;
+  transition: scale var(--dur-base) var(--ease-out);
+}
+
+.nav--bar .nav__link[aria-current='page']::after {
+  scale: 1 1;
+}
+
+/* Mobile menu */
+.nav--menu .nav__list {
+  flex-direction: column;
+}
+
+.nav--menu .nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--color-text-muted);
+}
+
+.nav--menu .nav__link::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--color-plan);
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+
+.nav--menu .nav__link[aria-current='page'] {
+  color: var(--color-text);
+}
+
+.nav--menu .nav__link[aria-current='page']::after {
+  background: var(--color-cyan);
+  border-color: var(--color-cyan);
+  box-shadow: var(--shadow-cyan);
+}
