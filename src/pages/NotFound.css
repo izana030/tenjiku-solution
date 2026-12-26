@@ -55,16 +55,6 @@
   position: relative;
 }
 
-.not-found__room {
-  position: absolute;
-  /* centre of the missing bathroom: x 310–390, y 10–110 of 400×260 */
-  left: 87.5%;
-  top: 23%;
-  translate: -50% -50%;
-  font-size: var(--fs-small);
-  color: var(--color-violet-text);
-  white-space: nowrap;
-}
 
 @media (min-width: 75rem) {
   .not-found__plan {

@@ -39,10 +39,7 @@ export default function NotFound() {
           </Button>
         </div>
         <div className="not-found__plan span-6">
-          <FloorPlan lights={LIGHTS} roomNames={t.dashboard.rooms} missing="bath" title={n.planAlt} />
-          <p className="not-found__room mono" aria-hidden="true">
-            ? · 0,00 m²
-          </p>
+          <FloorPlan lights={LIGHTS} roomNames={t.dashboard.rooms} missing="bath" title={n.planAlt} loading="eager" />
         </div>
       </div>
     </div>

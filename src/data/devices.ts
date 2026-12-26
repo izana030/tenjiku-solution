@@ -6,26 +6,11 @@ import type { Lang } from '../i18n/routes';
 
 export type DeviceCategory = 'lighting' | 'climate' | 'energy' | 'sensors';
 export type DeviceTone = 'on' | 'idle' | 'alert';
-export type ArtKind =
-  | 'pendant'
-  | 'strip'
-  | 'switch'
-  | 'thermostat'
-  | 'valve'
-  | 'meter'
-  | 'plug'
-  | 'solar'
-  | 'motion'
-  | 'contact'
-  | 'air'
-  | 'leak';
-
 type L<T> = Record<Lang, T>;
 
 export interface Device {
   id: string;
   category: DeviceCategory;
-  art: ArtKind;
   tone: DeviceTone;
   name: L<string>;
   status: L<string>;
@@ -41,7 +26,6 @@ export const DEVICES: Device[] = [
   {
     id: 'halo-pendant',
     category: 'lighting',
-    art: 'pendant',
     tone: 'on',
     name: { tr: 'Halo Sarkıt Armatür', en: 'Halo Pendant' },
     status: { tr: 'Açık · %70 · 2700 K', en: 'On · 70% · 2700 K' },
@@ -58,7 +42,6 @@ export const DEVICES: Device[] = [
   {
     id: 'ribbon-strip',
     category: 'lighting',
-    art: 'strip',
     tone: 'idle',
     name: { tr: 'Ribbon LED Şerit', en: 'Ribbon LED Strip' },
     status: { tr: 'Kapalı · son sahne: Sinema', en: 'Off · last scene: Cinema' },
@@ -75,7 +58,6 @@ export const DEVICES: Device[] = [
   {
     id: 'scene-switch',
     category: 'lighting',
-    art: 'switch',
     tone: 'on',
     name: { tr: 'Sahne Anahtarı', en: 'Scene Switch' },
     status: { tr: 'Bağlı · pil %82', en: 'Connected · battery 82%' },
@@ -92,7 +74,6 @@ export const DEVICES: Device[] = [
   {
     id: 'core-thermostat',
     category: 'climate',
-    art: 'thermostat',
     tone: 'on',
     name: { tr: 'Core Termostat', en: 'Core Thermostat' },
     status: { tr: 'Isıtıyor · 21,5 °C → 22 °C', en: 'Heating · 21.5 °C → 22 °C' },
@@ -109,7 +90,6 @@ export const DEVICES: Device[] = [
   {
     id: 'radiator-valve',
     category: 'climate',
-    art: 'valve',
     tone: 'alert',
     name: { tr: 'Radyatör Vanası', en: 'Radiator Valve' },
     status: { tr: 'Pil zayıf · %9', en: 'Battery low · 9%' },
@@ -126,7 +106,6 @@ export const DEVICES: Device[] = [
   {
     id: 'flux-meter',
     category: 'energy',
-    art: 'meter',
     tone: 'on',
     name: { tr: 'Flux Enerji Ölçer', en: 'Flux Energy Meter' },
     status: { tr: 'Anlık 1,24 kW', en: 'Live 1.24 kW' },
@@ -143,7 +122,6 @@ export const DEVICES: Device[] = [
   {
     id: 'smart-plug',
     category: 'energy',
-    art: 'plug',
     tone: 'on',
     name: { tr: 'Akıllı Priz', en: 'Smart Plug' },
     status: { tr: 'Açık · 65 W', en: 'On · 65 W' },
@@ -160,7 +138,6 @@ export const DEVICES: Device[] = [
   {
     id: 'solar-monitor',
     category: 'energy',
-    art: 'solar',
     tone: 'idle',
     name: { tr: 'Güneş Üretim İzleyici', en: 'Solar Production Monitor' },
     status: { tr: 'Gece · üretim yok', en: 'Night · no production' },
@@ -177,7 +154,6 @@ export const DEVICES: Device[] = [
   {
     id: 'motion-sensor',
     category: 'sensors',
-    art: 'motion',
     tone: 'on',
     name: { tr: 'Hareket Sensörü', en: 'Motion Sensor' },
     status: { tr: 'Hareket yok', en: 'No motion' },
@@ -194,7 +170,6 @@ export const DEVICES: Device[] = [
   {
     id: 'contact-sensor',
     category: 'sensors',
-    art: 'contact',
     tone: 'on',
     name: { tr: 'Kapı/Pencere Sensörü', en: 'Door/Window Sensor' },
     status: { tr: 'Kapalı', en: 'Closed' },
@@ -211,7 +186,6 @@ export const DEVICES: Device[] = [
   {
     id: 'air-sensor',
     category: 'sensors',
-    art: 'air',
     tone: 'on',
     name: { tr: 'Hava Kalitesi Sensörü', en: 'Air Quality Sensor' },
     status: { tr: 'İyi · CO₂ 640 ppm', en: 'Good · CO₂ 640 ppm' },
@@ -228,7 +202,6 @@ export const DEVICES: Device[] = [
   {
     id: 'leak-sensor',
     category: 'sensors',
-    art: 'leak',
     tone: 'idle',
     name: { tr: 'Su Kaçağı Sensörü', en: 'Water Leak Sensor' },
     status: { tr: 'Kuru · beklemede', en: 'Dry · standby' },

@@ -394,10 +394,30 @@
   font-weight: 500;
 }
 
-.instrument__room {
+.instrument__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #0b1020;
+}
+
+.instrument__media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  border-radius: var(--radius-sm);
+  height: 100%;
+  object-fit: cover;
+}
+
+.instrument__lit {
+  will-change: opacity;
+  transition: opacity 120ms linear;
+}
+
+.instrument__hint {
+  font-size: var(--fs-small);
+  color: var(--color-text-subtle);
+  text-align: center;
 }
 
 .instrument__control {
@@ -411,47 +431,84 @@
   grid-column: 1 / -1;
 }
 
-/* Climate dial */
+/* Climate dial: sits exactly on the thermostat's glass face (41% of the render's height). */
 .instrument--climate {
-  justify-items: center;
+  justify-items: stretch;
 }
 
 .dial {
-  position: relative;
-  width: min(100%, 260px);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 41%;
   aspect-ratio: 1;
+  translate: -50% -50%;
+  container-type: inline-size;
 }
 
-.dial svg {
+.dial__svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
+  touch-action: none;
+  cursor: pointer;
 }
 
 .dial__track {
   fill: none;
-  stroke: var(--color-surface-3);
-  stroke-width: 8;
+  stroke: rgb(255 255 255 / 0.12);
+  stroke-width: 7;
   stroke-linecap: round;
 }
 
 .dial__fill {
   fill: none;
   stroke: var(--color-violet-text);
-  stroke-width: 8;
+  stroke-width: 7;
   stroke-linecap: round;
-  transition: d var(--dur-slow) var(--ease-out);
+  filter: drop-shadow(0 0 4px rgb(139 92 246 / 0.7));
+  transition: d var(--dur-base) var(--ease-out);
 }
 
 .dial__tick {
-  stroke: var(--color-plan);
+  stroke: rgb(255 255 255 / 0.35);
   stroke-width: 1.2;
 }
 
 .dial__knob {
   fill: var(--color-text);
-  stroke: var(--color-bg);
+  stroke: #07090d;
   stroke-width: 3;
-  transition: cx var(--dur-slow) var(--ease-out), cy var(--dur-slow) var(--ease-out);
+  pointer-events: none;
+  transition: cx var(--dur-base) var(--ease-out), cy var(--dur-base) var(--ease-out);
+}
+
+.dial__knob-hit {
+  fill: transparent;
+  cursor: grab;
+  transition: cx var(--dur-base) var(--ease-out), cy var(--dur-base) var(--ease-out);
+}
+
+.dial__knob-hit:focus {
+  outline: none;
+}
+
+.dial__knob-hit:focus-visible {
+  stroke: var(--color-cyan);
+  stroke-width: 3;
+}
+
+/* while dragging, follow the pointer without easing lag */
+.dial.is-dragging .dial__fill,
+.dial.is-dragging .dial__knob,
+.dial.is-dragging .dial__knob-hit {
+  transition: none;
+}
+
+.dial.is-dragging .dial__knob-hit {
+  cursor: grabbing;
 }
 
 .dial__readout {
@@ -460,37 +517,41 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: var(--space-1);
+  gap: 1cqw;
   text-align: center;
+  pointer-events: none;
 }
 
 .dial__label {
-  font-size: var(--fs-micro);
+  font-size: max(9px, 6.5cqw);
   color: var(--color-text-muted);
 }
 
 .dial__value {
   font-family: var(--font-display);
-  font-size: 3rem;
+  font-size: 22cqw;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.04em;
+  color: #fff;
 }
 
 .dial__unit {
   font-size: 0.4em;
-  margin-left: 4px;
+  margin-left: 2px;
   vertical-align: top;
   color: var(--color-text-muted);
 }
 
 .dial__now {
-  font-size: var(--fs-small);
+  font-size: max(9px, 6.5cqw);
   color: var(--color-cyan);
 }
 
 .instrument__steppers {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
   gap: var(--space-4);
 }
 
@@ -536,6 +597,27 @@
 
 .instrument--security .btn {
   justify-self: start;
+}
+
+.security-badge {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgb(8 11 20 / 0.78);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.instrument--security.is-armed .security-badge {
+  background: var(--color-violet);
+  color: #fff;
 }
 
 /* ================= CTA ================= */

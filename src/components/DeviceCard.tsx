@@ -1,6 +1,5 @@
 import type { Device } from '../data/devices';
 import { useI18n } from '../i18n/context';
-import { DeviceArt } from './DeviceArt';
 import { StatusPill } from './StatusPill';
 import './DeviceCard.css';
 
@@ -21,7 +20,7 @@ export function DeviceCard({ device, selected, onSelect }: DeviceCardProps) {
       onClick={(e) => onSelect(device.id, e.currentTarget)}
     >
       <span className="device-card__art">
-        <DeviceArt kind={device.art} tone={device.tone} />
+        <img src={`/images/devices/${device.id}.webp`} alt="" width={800} height={600} loading="lazy" decoding="async" />
       </span>
       <span className="device-card__body">
         <span className="device-card__cat">{t.devices.categories[device.category]}</span>

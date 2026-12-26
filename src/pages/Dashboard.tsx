@@ -3,6 +3,7 @@ import { Blinds, Fan, Lock, Minus, Plug, Plus, RotateCcw, ShieldCheck, type Luci
 import { useSeo } from '../hooks/useSeo';
 import { useI18n } from '../i18n/context';
 import { FloorPlan } from '../components/FloorPlan';
+import { HouseEffects } from './dashboard/HouseEffects';
 import { EnergyChart } from '../components/EnergyChart';
 import { Switch } from '../components/Switch';
 import { Button } from '../components/Button';
@@ -145,7 +146,10 @@ export default function Dashboard() {
             interactive
             onToggle={(id) => dispatch({ type: 'toggleRoom', id })}
             toggleLabel={d.plan.label}
-          />
+            loading="eager"
+          >
+            <HouseEffects state={state} />
+          </FloorPlan>
         </section>
 
         {/* ---------- Lights list ---------- */}

@@ -119,6 +119,18 @@ export function reducer(state: DashboardState, action: Action): DashboardState {
   }
 }
 
+export type Airflow = 'heat' | 'cool' | null;
+
+/** Which way air is moving right now, derived from the thermostat state. */
+export function airflowOf(s: DashboardState): Airflow {
+  const { hvac, target, current } = s.thermostat;
+  const diff = target - current;
+  if (hvac === 'off' || Math.abs(diff) < 0.05) return null;
+  if (hvac === 'heat') return diff > 0 ? 'heat' : null;
+  if (hvac === 'cool') return diff < 0 ? 'cool' : null;
+  return diff > 0 ? 'heat' : 'cool';
+}
+
 /** Estimated live load in watts, from the simulated device states. */
 export function estimateLoadW(s: DashboardState): number {
   const base = 210; // fridge, router, standby

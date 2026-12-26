@@ -464,3 +464,12 @@
     font-size: 2rem;
   }
 }
+
+/* On phones the plan uses the panel's full width so rooms stay easy to tap. */
+@media (max-width: 47.99rem) {
+  .panel .floorplan {
+    width: calc(100% + var(--space-5) * 2);
+    margin-inline: calc(var(--space-5) * -1);
+    border-radius: 0;
+  }
+}

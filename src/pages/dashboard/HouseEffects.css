@@ -1,0 +1,239 @@
+/* Device effects layered on the floor plan. Sizes use % of the plan so they scale with it. */
+
+/* ---------- alarm ---------- */
+.fx-alarm {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px rgb(139 92 246 / 0);
+  transition: box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.fx-alarm.is-on {
+  box-shadow: inset 0 0 0 2px rgb(183 156 255 / 0.9), inset 0 0 24px rgb(139 92 246 / 0.45);
+  animation: fx-alarm-pulse 2.4s var(--ease-in-out) infinite;
+}
+
+.fx-alarm__badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-violet);
+  color: #fff;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity var(--dur-base) var(--ease-out), scale var(--dur-slow) var(--ease-out);
+}
+
+.fx-alarm.is-on .fx-alarm__badge {
+  opacity: 1;
+  scale: 1;
+}
+
+@keyframes fx-alarm-pulse {
+  50% {
+    box-shadow: inset 0 0 0 2px rgb(183 156 255 / 0.5), inset 0 0 10px rgb(139 92 246 / 0.2);
+  }
+}
+
+/* ---------- blinds ---------- */
+.fx-blinds {
+  position: absolute;
+}
+
+.fx-blinds__panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 7%;
+  background: repeating-linear-gradient(90deg, #e9e1d4 0 5px, #cfc5b5 5px 7px);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.45);
+  border-radius: 2px;
+  transition: width 900ms var(--ease-out);
+}
+
+.fx-blinds__panel--left {
+  left: 0;
+}
+.fx-blinds__panel--right {
+  right: 0;
+}
+
+.fx-blinds.is-closed .fx-blinds__panel {
+  width: 50.5%;
+}
+
+/* closed blinds take the moonlight out of the living room */
+.fx-shade {
+  position: absolute;
+  background: rgb(5 7 14 / 0.32);
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.fx-shade.is-on {
+  opacity: 1;
+}
+
+/* ---------- door lock ---------- */
+.fx-bolt {
+  position: absolute;
+  border-radius: 3px;
+  background: var(--color-warning);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+.fx-bolt.is-locked {
+  background: var(--color-violet-text);
+  opacity: 0.95;
+  box-shadow: 0 0 10px rgb(139 92 246 / 0.7);
+}
+
+.fx-lock {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3a2a08;
+  color: var(--color-warning);
+  border: 1px solid rgb(251 191 36 / 0.6);
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+.fx-lock.is-locked {
+  background: var(--color-violet);
+  color: #fff;
+  border-color: var(--color-violet-text);
+}
+
+/* ---------- air purifier ---------- */
+.fx-purifier {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.fx-purifier i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid rgb(165 243 252 / 0.85);
+  opacity: 0;
+}
+
+.fx-purifier.is-on i {
+  animation: fx-ripple 2.4s var(--ease-out) infinite;
+}
+.fx-purifier.is-on i:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.fx-purifier.is-on i:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+@keyframes fx-ripple {
+  0% {
+    width: 14px;
+    height: 14px;
+    opacity: 0.9;
+  }
+  100% {
+    width: 90px;
+    height: 90px;
+    opacity: 0;
+  }
+}
+
+/* ---------- desk lamp ---------- */
+.fx-lamp {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 226 170 / 0.95) 0 4%, rgb(255 205 130 / 0.55) 10%, rgb(255 190 110 / 0.18) 38%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.fx-lamp.is-on {
+  opacity: 1;
+}
+
+/* ---------- thermostat airflow ---------- */
+.fx-vent {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.fx-vent svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fx-vent path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+}
+
+.fx-vent.is-heat,
+.fx-vent.is-cool {
+  opacity: 1;
+}
+
+.fx-vent.is-heat path {
+  stroke: #fb923c;
+  filter: drop-shadow(0 0 3px rgb(251 146 60 / 0.8));
+  animation: fx-flow 1.4s linear infinite;
+}
+
+.fx-vent.is-cool path {
+  stroke: #60a5fa;
+  filter: drop-shadow(0 0 3px rgb(96 165 250 / 0.8));
+  animation: fx-flow 1.4s linear infinite;
+}
+
+.fx-vent path:nth-child(2) {
+  animation-delay: -0.45s !important;
+}
+.fx-vent path:nth-child(3) {
+  animation-delay: -0.9s !important;
+}
+
+@keyframes fx-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-alarm.is-on,
+  .fx-purifier.is-on i,
+  .fx-vent path {
+    animation: none !important;
+  }
+  .fx-purifier.is-on i:first-child {
+    width: 46px;
+    height: 46px;
+    opacity: 0.6;
+  }
+}

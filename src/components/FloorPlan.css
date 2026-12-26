@@ -2,115 +2,115 @@
   position: relative;
   width: 100%;
   aspect-ratio: 400 / 260;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0a0f1b;
+  isolation: isolate;
 }
 
-.floorplan__svg {
+.floorplan__base,
+.floorplan__lit {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
 }
 
-.floorplan__floor {
-  fill: #0a0f1b;
-  transition: fill var(--dur-scene) var(--ease-out);
-}
-
-.floorplan__room.is-lit .floorplan__floor {
-  fill: #19150f;
-}
-
-.floorplan__glow {
+.floorplan__lit {
   transition: opacity var(--dur-scene) var(--ease-out);
+  will-change: opacity;
 }
 
-.floorplan__wall {
-  fill: none;
-  stroke: var(--color-plan);
-  stroke-width: 2;
-}
-
-.floorplan__outer {
-  fill: none;
-  stroke: #8794ab;
-  stroke-width: 4;
-}
-
-.floorplan__door {
-  stroke: #0a0f1b;
-  stroke-width: 5;
-}
-
-.floorplan__furniture {
-  fill: none;
-  stroke: #33415c;
-  stroke-width: 1.1;
-  transition: stroke var(--dur-scene) var(--ease-out);
-}
-
-.floorplan__room.is-lit .floorplan__furniture {
-  stroke: #7a6a4f;
-}
-
-.floorplan__lamp {
-  fill: #0a0f1b;
-  stroke: #4b5a78;
-  stroke-width: 1.2;
-  transition: fill var(--dur-scene) var(--ease-out), stroke var(--dur-scene) var(--ease-out);
-}
-
-.floorplan__room.is-lit .floorplan__lamp {
-  fill: var(--color-lamp);
-  stroke: #fff4dc;
-}
-
-.floorplan__label {
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  fill: #93a1b7;
-  transition: fill var(--dur-scene) var(--ease-out);
-}
-
-.floorplan__room.is-lit .floorplan__label {
-  fill: #f6e7c8;
-}
-
-.floorplan__room.is-missing .floorplan__floor {
-  fill: transparent;
-}
-
-.floorplan__room.is-missing .floorplan__wall {
-  stroke: var(--color-violet-text);
-  stroke-dasharray: 6 5;
-  stroke-width: 1.5;
-}
-
-/* Interactive overlay */
+.floorplan__layers,
+.floorplan__labels,
 .floorplan__hits {
   position: absolute;
   inset: 0;
 }
 
+.floorplan__layers,
+.floorplan__labels {
+  pointer-events: none;
+}
+
+.floorplan__label {
+  position: absolute;
+  translate: 0 -100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgb(8 11 20 / 0.72);
+  color: #dbe2ee;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--dur-scene) var(--ease-out), color var(--dur-scene) var(--ease-out);
+}
+
+.floorplan__label.is-on {
+  background: rgb(40 28 12 / 0.78);
+  color: #ffeccb;
+}
+
+.floorplan__label svg {
+  flex: none;
+}
+
+@media (max-width: 47.99rem) {
+  .floorplan__label {
+    padding: 2px 6px;
+    font-size: 0.6875rem;
+  }
+  .floorplan__label svg {
+    display: none;
+  }
+}
+
+@media (min-width: 62rem) {
+  .floorplan__label {
+    font-size: 0.8125rem;
+  }
+}
+
+/* 404: the room that is not on the plan */
+.floorplan__missing {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: rgb(8 11 20 / 0.94);
+  outline: 2px dashed var(--color-violet-text);
+  outline-offset: -4px;
+}
+
+.floorplan__missing span {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  color: var(--color-violet-text);
+}
+
+/* Interactive room buttons */
 .floorplan__hit {
   position: absolute;
   padding: 0;
   border: 0;
   background: transparent;
   border-radius: 2px;
+  cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .floorplan__hit:hover {
-  background: rgb(183 156 255 / 0.08);
-  box-shadow: inset 0 0 0 1px rgb(183 156 255 / 0.5);
+  background: rgb(183 156 255 / 0.1);
+  box-shadow: inset 0 0 0 2px rgb(183 156 255 / 0.55);
 }
 
 .floorplan__hit:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-cyan);
-}
-
-@media (max-width: 40rem) {
-  .floorplan__label {
-    font-size: 14px;
-  }
+  box-shadow: inset 0 0 0 3px var(--color-cyan);
 }
