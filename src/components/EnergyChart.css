@@ -1,0 +1,130 @@
+.energy-chart {
+  margin: 0;
+}
+
+.energy-chart__plot {
+  position: relative;
+}
+
+.energy-chart__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.energy-chart__grid {
+  stroke: #1c2638;
+  stroke-width: 1;
+}
+
+.energy-chart__base {
+  stroke: #3b4a66;
+  stroke-width: 1;
+}
+
+.energy-chart__axis {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: #8f9db3;
+}
+
+.energy-chart__bar {
+  fill: #3a8fa6;
+  transition: fill var(--dur-fast) var(--ease-out), d var(--dur-slow) var(--ease-out);
+}
+
+.energy-chart__bar.is-highlight {
+  fill: var(--color-cyan);
+}
+
+.energy-chart__bar.is-hover {
+  fill: #7fe6f7;
+}
+
+.energy-chart__hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.energy-chart__hi-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--color-text);
+}
+
+.energy-chart__tip {
+  position: absolute;
+  top: 0;
+  translate: -50% -100%;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: var(--fs-micro);
+  line-height: 1.3;
+}
+
+.energy-chart__tip-h {
+  color: var(--color-text-muted);
+}
+
+.energy-chart__tip-v {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.energy-chart__table-toggle {
+  margin-top: var(--space-3);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-violet-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.energy-chart__table-wrap {
+  max-height: 16rem;
+  overflow-y: auto;
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.energy-chart__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.energy-chart__table th,
+.energy-chart__table td {
+  padding: var(--space-2) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.energy-chart__table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.energy-chart__table td {
+  text-align: right;
+}
+
+.energy-chart__table tr.is-highlight {
+  background: var(--color-cyan-soft);
+}
