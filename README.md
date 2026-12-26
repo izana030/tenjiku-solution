@@ -16,12 +16,17 @@ teknoloji markasıdır. Bu proje, markanın akıllı ev hattı **Smart Home** i�
 
 ## Öne çıkanlar
 
-- **İnteraktif 3D akıllı ev** (Three.js / React Three Fiber): projeye özel prosedürel modern ev;
-  Ev / Gece / Kapalı modları sahnenin ışıklarını gerçekten değiştirir. Fare ve dokunmayla incelenir.
-- **Kontrol paneli simülasyonu:** kat planına dokunarak oda ışıklarını yakma, parlaklık, termostat,
-  cihaz durumları, ev modları ve saatlik enerji grafiği. Durum `localStorage` ile saklanır.
-- **Akıllı cihazlar:** 12 konsept cihaz, kategori filtreleri (URL ile paylaşılabilir), masaüstünde
-  yapışkan detay paneli, mobilde odak yönetimli alt sayfa.
+- **İnteraktif 3D lüks villa** (Three.js / React Three Fiber): beton, ahşap, cam ve metal malzemeli,
+  havuzlu ve bahçeli prosedürel model; gerçek ay ışığı gölgeleri ve dış aydınlatma. Ev / Gece / Kapalı
+  modları sahnenin ışıklarını değiştirir. Fare ve dokunmayla döndürülür.
+- **Gerçekçi görseller:** 12 ürün, 4 özellik iç mekânı ve kuş bakışı kat planı; projenin kendi 3D
+  sahnelerinden render edilip WebP'ye dönüştürüldü (`render-lab/`).
+- **Kontrol paneli:** gerçekçi kat planında odalara dokunarak ışık, parlaklık, termostat, cihazlar ve
+  ev modları; kilit, alarm, perde, hava temizleyici, masa prizi ve ısıtma/soğutma etkileri planda anında
+  görünür. Durum `localStorage` ile saklanır; panel gerçek cihazlara bağlı değildir.
+- **Etkileşimli termostat:** ana sayfadaki kadran sürüklenebilir, tıklanabilir ve klavyeyle kontrol edilir.
+- **Akıllı cihazlar:** 12 cihaz, kategori filtreleri (URL ile paylaşılabilir), masaüstünde yapışkan detay
+  paneli, mobilde odak yönetimli alt sayfa.
 - **Tam TR/EN desteği:** yerelleştirilmiş URL'ler, dil değişiminde aynı sayfada kalma, tercih
   hatırlama, çevrilmiş SEO ve erişilebilirlik etiketleri, aktif dile göre `<html lang>`.
 - **Erişilebilirlik:** semantik yapı, skip link, görünür odak halkası, klavye ile tam kullanım,
@@ -66,6 +71,7 @@ npm run lighthouse                # mobil Lighthouse → docs/lighthouse/
 node scripts/lighthouse.mjs --desktop
 npm run screenshots               # docs/screenshots/ altındaki referans görüntüler
 npm run images                    # hero posteri, OG görselleri ve ikonları yeniden üretir (npm run dev açıkken)
+node scripts/render-assets.mjs    # ürün, özellik ve kat planı renderlarını yeniden üretir (npm run dev açıkken)
 ```
 
 ## Sayfa yapısı
@@ -87,12 +93,13 @@ src/
   components/     Header, Footer, Navigation, LanguageSwitcher, Button, Card, FormField,
                   DeviceCard, DeviceArt, StatusPill, Switch, FloorPlan, EnergyChart, Reveal, Logo
   pages/          Home, Devices, Dashboard, Contact, NotFound (+ alt bileşenler)
-  three/          HouseScene (Canvas, ışık animasyonu, kamera), House (prosedürel model)
+  three/          HouseScene (Canvas, ışıklar, gölgeler, kamera), Villa (prosedürel model), textures (canvas dokuları)
   i18n/           routes.ts (yerelleştirilmiş URL'ler), strings.ts (TR/EN metinler), seo.ts
   state/          dashboardStore.ts (simülasyon durumu, localStorage)
   data/           devices.ts, home.ts (kat planı ve örnek enerji verisi)
   styles/         tokens.css, base.css, layout.css, controls.css
-scripts/          prerender, görsel üretimi, ekran görüntüsü, Lighthouse
+render-lab/       yalnızca geliştirme: ürün, iç mekân ve kat planı render sahneleri (üretime girmez)
+scripts/          prerender, görsel ve render üretimi, ekran görüntüsü, Lighthouse
 tests/            Playwright testleri
 docs/             DESIGN-GUIDE.md, FINAL-CHECKLIST.md, screenshots/, lighthouse/
 public/           favicon, ikonlar, manifest, images/ (WebP), og/ (paylaşım görselleri), _headers
@@ -122,7 +129,8 @@ planlanan Cloudflare Pages adıdır ve henüz yayında değildir.
 | **dataviz** skill (Claude Code yerleşik) | Enerji grafiğinin form ve işaret kuralları; renklerin `validate_palette.js` ile koyu yüzeyde kontrast doğrulaması |
 
 Kullanılmayanlar açıkça: `frontend-design` skill'i ortamda mevcuttu ancak kullanılmadı. Görsel
-üretim (image generation) aracı kullanılmadı; tüm görseller projenin kendi kodundan render edildi.
+üretim (image generation) aracı kullanılmadı; tüm görseller (ürünler, iç mekânlar, kat planı, villa)
+projenin kendi Three.js sahnelerinden render edildi. Stok fotoğraf veya indirilmiş 3D model yoktur.
 Ayrıntılar: [`docs/FINAL-CHECKLIST.md`](docs/FINAL-CHECKLIST.md).
 
 ## Lisans ve kaynaklar

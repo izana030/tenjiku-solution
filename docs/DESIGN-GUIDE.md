@@ -9,8 +9,9 @@ görüntüleridir**, PSD değildir. PSD dosyası henüz hazırlanmamıştır (bk
 
 ## 1. Tasarım fikri
 
-**"Gece evin kendisi arayüzdür."** Ziyaretçinin ilk dokunduğu şey ışıkları yanan evin kendisidir.
-Diğer sayfalar aynı mimari çizim dilini (ince çizgiler, kat planı, ölçü çizgileri) kullanır.
+**"Gece evin kendisi arayüzdür."** Ziyaretçinin ilk dokunduğu şey ışıkları yanan lüks villanın kendisidir.
+Görseller fotoğraf değil, projenin kendi prosedürel 3D sahnelerinden alınmış renderlardır: ürün kataloğu,
+iç mekânlar ve kuş bakışı mimari kat planı aynı gece ışığı ve malzeme dilini paylaşır.
 
 Renklerin görevleri sabittir:
 
@@ -72,7 +73,7 @@ katılaşan header'da (14 px blur) kullanılır.
 | `--color-warning` | `#FBBF24` |
 | `--color-danger` | `#F87171` |
 | `--color-danger-soft` | `#3B1418` (hata özeti zemini) |
-| Demo notu zemini / kenarı / metni | `#1C170B` / `#5B4A1F` / `#F6E3B4` |
+| Isıtma / soğutma hava akışı | `#FB923C` / `#60A5FA` (yalnızca kontrol paneli planında) |
 
 ## 3. Tipografi
 
@@ -120,7 +121,7 @@ Metin bloklarının ölçüsü en fazla 44–60 karakterdir (`max-width: 44ch–
 
 **Boşluk ölçeği (4 px tabanlı):** 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128
 
-**Köşe yarıçapı:** 4 (xs) · 8 (input) · 12 (demo notu, hata özeti) · 20 (kart, panel) · 999 (buton, chip, pill)
+**Köşe yarıçapı:** 4 (xs) · 8 (input) · 12 (hata özeti, görsel çerçevesi, kat planı) · 20 (kart, panel) · 999 (buton, chip, pill)
 
 **Kenarlık:** her yerde 1 px; kat planı dış duvarı 4 px.
 
@@ -171,14 +172,37 @@ Metin bloklarının ölçüsü en fazla 44–60 karakterdir (`max-width: 44ch–
 - Textarea: en az 152 px yükseklik, padding 12/16. Sağ üstte sayaç (12 px).
 - Hata özeti: zemin `#3B1418`, kenar `#7F2A32`, r 12; başlık 16/700 `#FECACA`; madde linkleri 14 px.
 - Başarı paneli: kenar `#1F6B45`, 32 px yeşil onay ikonu, H2 başlık, özet listesi.
+- Ad soyad + E-posta: masaüstünde iki eşit sütun (gutter 24), her alan aynı satır geometrisi:
+  etiket satırı (min 24 px) → 48 px kutu → mesaj. Yardımcı metin yok; hata metni kutunun altında
+  açılır ve iki kutunun üst hizasını bozmaz.
+- Gönder satırı: "Mesajı gönder" (primary lg) + yanında 14 px `#8190A5` not
+  "Bu form mesajları bir sunucuya iletmez."
 
 ### Kart / panel / DeviceCard
 - Panel: zemin `#111827`, kenar `#1F2A3D`, r 20, padding 24 (mobil) / 32 (≥768).
-- DeviceCard: üstte 16:9 çizim alanı (zemin `#0B111D`, 24 px ızgara, çizgi `#1F2A3D`, çizim %58 genişlik);
-  altta padding 24: kategori 12 px 600 büyük harf `#8190A5`, ad Unbounded 18, özet 14 `#A3B0C2`, durum.
+- DeviceCard: üstte 4:3 ürün görseli (`public/images/devices/<id>.webp`, 800×600, ortak lacivert stüdyo
+  fonu `#1A2140` → `#0C1226`, yumuşak zemin gölgesi); altta padding 24: kategori 12 px 600 büyük harf `#8190A5`, ad Unbounded 18, özet 14 `#A3B0C2`, durum.
   Hover: 3 px yukarı, kenar `#2E3B54`, shadow-2. Seçili: kenar `#7C3AED`, zemin `#140F29`, mor halka.
 - Durum göstergesi: 8 px nokta + kelime + detay. Etkin `#4ADE80`, Beklemede içi boş halka `#8190A5`, Uyarı `#FBBF24`.
-- Cihaz çizimleri: 160×120 çizgi illüstrasyon, kontur 1.5 px `#8794AB`, canlı kısım cihaz vurgu renginde.
+- Detay paneli ve mobil alt sayfa kartla aynı ürün görselini 4:3 olarak üstte gösterir.
+
+### Kat planı (ana sayfa CTA, kontrol paneli, 404)
+- Oran 400:260 (`public/images/plan/plan-base.webp` ve `plan-lit.webp`, 1600×1040), r 12.
+- Katmanlar: gece taban render → her oda için aydınlık render'ın o odaya kırpılmış kopyası
+  (opaklık: kapalı 0, açık 0,30 + parlaklık × 0,70) → cihaz efektleri → oda etiketleri.
+- Oda etiketi: pill, zemin `rgba(8,11,20,.72)` (ışık açıkken `rgba(40,28,12,.78)`), 12 px / 600
+  (masaüstü 13 px, mobil 11 px), sol alt köşeden 6 birim içeride.
+- Kontrol paneli efektleri: alarm = ev çevresi 2 px `#B79CFF` iç çizgi + mor kalkan rozeti; kilit =
+  kapıda mor sürgü + 26 px rozet (açıkken amber); perde = salon penceresinde iki kumaş panel
+  (açık %7, kapalı %50,5); hava temizleyici = genişleyen camgöbeği halkalar; masa prizi = masada
+  sıcak ışık halesi; termostat = menfezlerde turuncu (ısıtma) / mavi (soğutma) dalga çizgileri.
+- 404: banyo koyu kaplama + 2 px kesik mor çerçeve ve "?".
+
+### Termostat kadranı (ana sayfa)
+- Görsel: `climate.webp` kare kırpılmış; kadran termostatın cam yüzüne oturur (görsel genişliğinin %41'i,
+  merkezde). İz 7 px `rgba(255,255,255,.12)`, dolgu 7 px `#B79CFF` + mor parlama, 240° yay (sol alttan
+  sağ alta), 13 tik, düğme 18 px beyaz. Değer Unbounded, kadran genişliğinin %22'si.
+- Altında: eksi / ipucu metni / artı (52 px daire butonlar).
 
 ### Kontroller
 - Switch: iz 46×26 pill, düğme 18 px; kapalı iz `#1E293B`, açık iz mor `#7C3AED` / lamba `#B9863D` / camgöbeği `#0E7490`.
@@ -188,8 +212,9 @@ Metin bloklarının ölçüsü en fazla 44–60 karakterdir (`max-width: 44ch–
 - Stepper: 52 px daire, kenar `#2E3B54`.
 
 ### Footer
-Zemin `#05070D`, üst kenar 1 px. 12 kolonda: marka bloğu 1–5, Sayfalar 7–9, Dil 10–12.
-Altta ölçü çizgisi (uçlarında 9 px tik) ve 12 px proje notu.
+Zemin `#05070D`, üst kenar 1 px. 12 kolonda: marka bloğu 1–6, Sayfalar 9–12 (bağlantılar 2×2).
+Dil seçimi footer'da yoktur (yalnızca header ve mobil menü). Altta ölçü çizgisi (uçlarında 9 px tik),
+solda 12 px telif "© 2026 TENJIKU SOLUTION — Tüm hakları saklıdır." / "All rights reserved.", sağda "Başa dön".
 
 ## 7. Sayfaların içerik sırası
 
@@ -197,24 +222,26 @@ Altta ölçü çizgisi (uçlarında 9 px tik) ve 12 px proje notu.
 1. Header (şeffaf, kaydırınca katı)
 2. Hero — masaüstünde tam ekran 3D ev; sol altta (kolon 1–7) H1 "Akıllı yaşam, yeniden tanımlandı.",
    lead, "Kontrol panelini aç" (primary lg) + "Cihazları keşfet" (secondary lg); sağ altta (kolon 9–12)
-   Ev/Gece/Kapalı segmenti, mod açıklaması, sürükleme ipucu. Mobilde 3D alan üstte (%58 ekran), metin altında.
+   Ev/Gece/Kapalı segmenti, mod açıklaması, sürükleme ipucu. Mobilde 3D alan üstte (6:5 oran, 390 px'te
+   ≈325 px), metin altında.
 3. "Ev, kendi kendine düşünen bir sistem gibi çalışır." — solda başlık (1–5), sağda 2×2 adım (Algıla, Karar ver, Uygula, Yönet).
 4. "Dört sistem, tek dil." — dört satır, metin 5 kolon / araç 6 kolon, sırayla yer değiştirir:
-   Aydınlatma (parlaklık), İklimlendirme (termostat kadranı), Enerji (örnek grafik), Güvenlik (sensörler + alarm).
+   Aydınlatma (salon renderı + parlaklık slider'ı), İklimlendirme (termostat renderı + sürüklenebilir kadran),
+   Enerji (elektrik panosu renderı + örnek grafik), Güvenlik (giriş kapısı renderı + sensörler + alarm).
 5. CTA paneli — "Evi şimdi siz yönetin." + kat planı.
 6. Footer
 
-**Akıllı Cihazlar:** sayfa başlığı → konsept notu → filtre chipleri + sayaç → 8 kolon kart ızgarası (2 sütun)
+**Akıllı Cihazlar:** sayfa başlığı → filtre chipleri + sayaç → 8 kolon kart ızgarası (2 sütun)
 + 4 kolon yapışkan detay paneli ("Cihaz detayı" şeridi). Mobilde tek sütun, detay alttan açılan sayfa.
 
-**Kontrol Paneli:** sayfa başlığı → demo uyarısı → Ev modu çubuğu (+ sıfırla) → Kat planı (7) + Işıklar (5)
+**Kontrol Paneli:** sayfa başlığı + kısa not ("Panel gerçek cihazlara bağlı değildir…") → Ev modu çubuğu (+ sıfırla) → Kat planı (7) + Işıklar (5)
 → Termostat (5) + Cihazlar (7) → Enerji tüketimi (12: istatistikler 3 + grafik 9).
 
-**İletişim:** sayfa başlığı → sol (1–4) demo notu, "Ne yazabilirsiniz?", zorunlu alan notu → sağ (6–12) form:
-Ad soyad + E-posta (yan yana), Konu, Mesaj, gönder butonu. Durumlar: hata özeti, başarı paneli.
+**İletişim:** sayfa başlığı → sol (1–4) "Ne yazabilirsiniz?", zorunlu alan notu → sağ (6–12) form:
+Ad soyad + E-posta (yan yana, eşit), Konu, Mesaj, "Mesajı gönder" + sunucu notu. Durumlar: hata özeti, başarı paneli.
 
-**404:** solda dış çizgili "404", "Bu oda planda yok.", açıklama, ince çizgi altında İngilizce metin, "Ana sayfaya dön";
-sağda banyosu kesik çizgiyle boş bırakılmış kat planı.
+**404:** solda dış çizgili "404", "Aradığınız oda bulunamadı.", açıklama, ince çizgi altında İngilizce metin, "Ana sayfaya dön";
+sağda banyosu kesik çizgili "?" ile kapatılmış gerçekçi kat planı.
 
 ## 8. Katman yapısı ve Layer Comps önerisi
 
@@ -236,7 +263,7 @@ Adlandırma: `Bölüm / Bileşen / Durum` (ör. `Button / Primary / Hover`). Ren
 **Layer Comps:**
 | Comp | Görünür katmanlar |
 |---|---|
-| Home — Ev modu | Hero Scene: sıcak pencereler (`03-…` yerine `01-desktop-home-fold.png`) |
+| Home — Ev modu | Hero Scene: `01-desktop-home-fold.png` görünümü |
 | Home — Gece modu | `03-desktop-home-night-mode.png` görünümü, segmentte "Gece" seçili |
 | Home — Kapalı | Pencereler sönük, segmentte "Kapalı" seçili |
 | Mobile — Menü açık | Overlays/Mobile Menu |
@@ -249,12 +276,15 @@ Adlandırma: `Bölüm / Bileşen / Durum` (ör. `Button / Primary / Hover`). Ren
 
 Photoshop tasarımında 3D sahne yerine sabit render kullanın:
 
-- **Dosya:** `public/images/hero-house-2000.webp` (2000×1250, Ev modu, arayüz metinleri gizli) — bir
+- **Dosya:** `public/images/hero-house-2000.webp` (2000×1250, villa Ev modunda, arayüz metinleri gizli) — bir
   Smart Object olarak yerleştirin, 1440×900 hero'ya *cover* ölçekleyin.
 - Gece modu için referans: `docs/screenshots/03-desktop-home-night-mode.png`.
-- Kamera: konum (19.5, 10, 23.5), hedef (0, 2.6, 0.4), FOV 32°. Masaüstünde görüntü %14 sağa kaydırılır
-  (metin sol altta kalsın diye); mobilde ev ortalanır ve görsel %62 yatay noktadan kırpılır.
-- Işık: ay ışığı `#93A7FF`, pencereler `#FFC583`, LED şeritler ve havuz `#22D3EE`, giriş `#8B5CF6`.
+- Kamera: hedef (−1.6, 2.4, 1.6), yön (0.62, 0.34, 0.71); uzaklık en-boy oranına göre 43 (geniş) / 42 (6:5–16:10)
+  / 50 (dar), FOV 30°. Masaüstünde görüntü %11 sağa kaydırılır; mobilde villa ortalanır.
+- Malzemeler: brüt beton duvar, ahşap lambri üst kat, açık renk çatı döşemeleri, siyah alüminyum doğramalar,
+  cam korkuluk, ahşap deck, mozaik havuz, taş zemin; gölgeler ay ışığından (`#D6DCFF`).
+- Işık: iç mekân `#FFC583`, saçak spotları ve duvar yıkayıcılar `#FFD9A6`, bahçe aydınlatması `#FFE0B0`,
+  havuz ve gece çevre şeridi `#22D3EE`, giriş `#8B5CF6`.
 - Hero scrim: alttan yukarı `#080B14` %94 → %55 (yükseklik %28) → %0 (%55); soldan sağa %70 → %0 (%45).
 
 ## 10. Referans ekran görüntüleri
@@ -273,3 +303,17 @@ Photoshop tasarımında 3D sahne yerine sabit render kullanın:
 | `13-mobile-devices.png`, `14-mobile-device-detail.png` | Mobil cihazlar ve detay |
 | `15-mobile-dashboard.png`, `16-mobile-contact.png` | Mobil panel ve iletişim |
 | `18-tablet-home.png` | 768 tablet ana sayfa |
+| `19-desktop-dashboard-night-effects.png` | Gece modu: alarm, kilit, perde, masa lambası, ısıtma akışı plan üzerinde |
+| `20-desktop-home-thermostat.png` | Termostat renderı üzerinde sürüklenebilir kadran |
+| `21-mobile-dashboard-plan.png` | Mobilde kat planı ve oda etiketleri |
+
+## 11. Görsel kaynakları
+
+Tüm raster görseller bu projenin kodundan üretildi; stok fotoğraf veya yapay zekâ görsel üretimi yoktur.
+
+| Görsel | Kaynak sahne | Üretim |
+|---|---|---|
+| `public/images/devices/*.webp` | `render-lab/products.tsx` + `render-lab/kit.tsx` (stüdyo) | `scripts/render-assets.mjs` |
+| `public/images/features/*.webp` | `render-lab/scenes.tsx` | `scripts/render-assets.mjs` |
+| `public/images/plan/*.webp` | `render-lab/plan.tsx` | `scripts/render-assets.mjs` |
+| `public/images/hero-house-*.webp`, `public/og/*.jpg` | `src/three/Villa.tsx`, sitenin sayfaları | `scripts/make-images.mjs` |

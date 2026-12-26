@@ -13,7 +13,11 @@ const DESKTOP = { viewport: { width: 1440, height: 900 } };
 const MOBILE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
 
 async function settle(page, full) {
-  if (full) {
+  if (!full) {
+    await page.waitForTimeout(700);
+    return;
+  }
+  {
     const h = await page.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y < h; y += 400) {
       await page.evaluate((t) => window.scrollTo(0, t), y);
@@ -27,6 +31,7 @@ async function settle(page, full) {
 async function shot(name, ctxOpts, path, { full = false, wait = 0, action } = {}) {
   const ctx = await browser.newContext(ctxOpts);
   const page = await ctx.newPage();
+  page.setDefaultTimeout(120000);
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('seeded')) {
       localStorage.clear();
@@ -93,5 +98,28 @@ await shot('15-mobile-dashboard', MOBILE, '/kontrol-paneli', { full: true });
 await shot('16-mobile-contact', MOBILE, '/iletisim', { full: true });
 await shot('17-mobile-404', MOBILE, '/en/nowhere', { full: true });
 await shot('18-tablet-home', { viewport: { width: 768, height: 1024 }, hasTouch: true }, '/', { full: true, action: hero });
+
+await shot('19-desktop-dashboard-night-effects', DESKTOP, '/kontrol-paneli', {
+  action: async (p) => {
+    await p.getByRole('button', { name: 'Gece', exact: true }).click();
+    await p.getByRole('button', { name: /Çalışma odası ışığı/ }).click();
+    await p.getByRole('switch', { name: 'Çalışma masası prizi' }).click();
+    for (let i = 0; i < 4; i++) await p.getByRole('button', { name: 'Hedef sıcaklığı 0,5 °C artır' }).click();
+    await p.waitForTimeout(1200);
+    await p.locator('.floorplan').scrollIntoViewIfNeeded();
+  },
+});
+await shot('20-desktop-home-thermostat', DESKTOP, '/', {
+  action: async (p) => {
+    await p.locator('.dial').scrollIntoViewIfNeeded();
+    await p.waitForTimeout(1000);
+  },
+});
+await shot('21-mobile-dashboard-plan', MOBILE, '/kontrol-paneli', {
+  action: async (p) => {
+    await p.locator('.floorplan').scrollIntoViewIfNeeded();
+    await p.waitForTimeout(800);
+  },
+});
 
 await browser.close();

@@ -52,8 +52,15 @@ DeviceCard with drafting-surface art tile, StatusPill (dot + word + detail), Flo
 (interactive rooms), EnergyChart (single series, real-pixel drawing, table view), Header, Footer,
 Navigation, LanguageSwitcher.
 
+## Imagery
+
+All rasters are renders of the project's own Three.js scenes (render-lab/): catalogue products on a
+shared navy studio sweep, night interiors with warm practical lights, and a top-down architectural
+plan (night base + lit layer). Moonlight is cool (#D6DCFF), lamps warm (#FFC583–#FFD9A6).
+
 ## Signature surfaces
 
-- Home hero: full-viewport procedural 3D house; Home / Night / Off relights the scene.
-- Control panel: tap rooms on the floor plan to switch their lamps.
-- 404: the same plan with the missing room drawn dashed.
+- Home hero: full-viewport procedural luxury villa; Home / Night / Off relights the scene.
+- Home instruments: brightness cross-fades the night/lit living room; thermostat dial on the rendered face.
+- Control panel: tap rooms on the realistic plan; device states appear on the plan.
+- 404: the same plan with the missing room covered and outlined dashed.
