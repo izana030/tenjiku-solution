@@ -4,11 +4,8 @@
  */
 import { ROUTES, type Lang, type RouteKey } from './routes.ts';
 
-/**
- * Planned production origin. Replace after the first Cloudflare Pages deploy if the
- * project name differs (also update public/robots.txt, sitemap and llms.txt via `npm run build`).
- */
-export const SITE_URL = 'https://tenjiku-smart-home.pages.dev';
+/** Production origin (Cloudflare Pages custom domain). Canonical, Open Graph, sitemap, robots and llms.txt derive from it. */
+export const SITE_URL = 'https://tenjikusolution.com';
 export const SITE_NAME = 'TENJIKU SOLUTION | Smart Home';
 
 export type SeoKey = RouteKey | 'notFound';
