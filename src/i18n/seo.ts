@@ -31,14 +31,14 @@ export const SEO: Record<Lang, Record<SeoKey, SeoEntry>> = {
         'Aydınlatma sistemleri, akıllı termostat, enerji yönetimi ve sensörler: konsept cihazları kategoriye göre filtreleyin ve detaylarını inceleyin.',
     },
     dashboard: {
-      title: 'Kontrol Paneli (Demo) — TENJIKU SOLUTION | Smart Home',
+      title: 'Kontrol Paneli — TENJIKU SOLUTION | Smart Home',
       description:
-        'Işıkları, sıcaklığı ve cihaz durumlarını yönettiğiniz interaktif akıllı ev simülasyonu. Gerçek cihazlara bağlanmayan bir demodur.',
+        'Işıkları, sıcaklığı ve cihaz durumlarını evin planı üzerinden yönettiğiniz interaktif akıllı ev kontrol paneli.',
     },
     contact: {
       title: 'İletişim — TENJIKU SOLUTION | Smart Home',
       description:
-        'Proje hakkında soru ve geri bildirimleriniz için demo iletişim formu. İstemci tarafı doğrulama içerir; mesajlar sunucuya gönderilmez.',
+        'TENJIKU SOLUTION Smart Home ürünleri ve kontrol paneli hakkında soru ve geri bildirimleriniz için iletişim sayfası.',
     },
     notFound: {
       title: 'Sayfa bulunamadı (404) — TENJIKU SOLUTION | Smart Home',
@@ -57,14 +57,14 @@ export const SEO: Record<Lang, Record<SeoKey, SeoEntry>> = {
         'Lighting systems, smart thermostat, energy management and sensors: filter concept devices by category and inspect their details.',
     },
     dashboard: {
-      title: 'Control Panel (Demo) — TENJIKU SOLUTION | Smart Home',
+      title: 'Control Panel — TENJIKU SOLUTION | Smart Home',
       description:
-        'An interactive smart home simulation for lights, temperature and device states. It is a demo and does not connect to real devices.',
+        'An interactive smart home control panel for lights, temperature and device states, operated right on the plan of the house.',
     },
     contact: {
       title: 'Contact — TENJIKU SOLUTION | Smart Home',
       description:
-        'Demo contact form for questions and feedback about the project. Includes client-side validation; messages are not sent to a server.',
+        'Contact page for questions and feedback about TENJIKU SOLUTION Smart Home products and the control panel.',
     },
     notFound: {
       title: 'Page not found (404) — TENJIKU SOLUTION | Smart Home',
@@ -98,8 +98,8 @@ export function jsonLd(lang: Lang, key: SeoKey) {
       slogan: lang === 'tr' ? 'Akıllı yaşam, yeniden tanımlandı.' : 'Smart Living. Redefined.',
       description:
         lang === 'tr'
-          ? 'Üniversite final projesi kapsamında tasarlanmış kurgusal çatı teknoloji markası.'
-          : 'A fictional umbrella technology brand designed for a university final project.',
+          ? 'Farklı teknoloji alanlarını kapsayan çatı marka; Smart Home akıllı ev teknolojileri hattıdır.'
+          : 'An umbrella brand spanning several technology fields; Smart Home is its smart home technology line.',
     },
     {
       '@type': 'WebSite',

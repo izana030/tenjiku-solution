@@ -94,7 +94,7 @@ test('language switch keeps the page and is remembered', async ({ page }) => {
 
 test('contact form validates and shows an honest demo result', async ({ page }) => {
   await page.goto('/iletisim');
-  await page.getByRole('button', { name: /Formu doğrula/ }).click();
+  await page.getByRole('button', { name: 'Mesajı gönder' }).click();
   const alert = page.getByRole('alert');
   await expect(alert).toContainText('Formda 4 hata var');
   await expect(page.getByLabel(/^Ad soyad/)).toHaveAttribute('aria-invalid', 'true');
@@ -105,20 +105,20 @@ test('contact form validates and shows an honest demo result', async ({ page }) 
   await page.getByLabel(/^E-posta/).fill('deniz@ornek.com');
   await page.getByLabel(/^Konu/).selectOption('feedback');
   await page.getByLabel(/^Mesaj/).fill('Kısa');
-  await page.getByRole('button', { name: /Formu doğrula/ }).click();
+  await page.getByRole('button', { name: 'Mesajı gönder' }).click();
   await expect(page.getByRole('alert')).toContainText('Formda 1 hata var');
   await page.getByLabel(/^Mesaj/).fill('Kontrol paneli simülasyonu anlaşılır olmuş, teşekkürler.');
-  await page.getByRole('button', { name: /Formu doğrula/ }).click();
-  const status = page.getByRole('status').filter({ hasText: 'Form doğrulandı' });
+  await page.getByRole('button', { name: 'Mesajı gönder' }).click();
+  const status = page.getByRole('status').filter({ hasText: 'Bilgileriniz doğrulandı' });
   await expect(status).toBeVisible();
-  await expect(status).toContainText('herhangi bir sunucuya gönderilmedi');
+  await expect(status).toContainText('mesajınız gönderilmedi');
 });
 
 test('dashboard controls change and persist state', async ({ page }) => {
   await page.goto('/kontrol-paneli');
   await page.evaluate(() => localStorage.removeItem('tenjiku.dashboard.v1'));
   await page.reload();
-  await expect(page.getByText('Bu bir demo simülasyonudur.')).toBeVisible();
+  await expect(page.getByText('Panel gerçek cihazlara bağlı değildir')).toBeVisible();
 
   const bedroom = page.getByRole('button', { name: /^Yatak odası ışığı/ });
   await expect(bedroom).toHaveAttribute('aria-pressed', 'false');
@@ -141,7 +141,7 @@ test('dashboard controls change and persist state', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Gece', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: /^Salon ışığı/ })).toHaveAttribute('aria-pressed', 'false');
 
-  await page.getByRole('button', { name: 'Simülasyonu sıfırla' }).click();
+  await page.getByRole('button', { name: 'Varsayılana döndür' }).click();
   await expect(page.getByRole('button', { name: 'Ev', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
@@ -188,8 +188,8 @@ test('3D scene loads and the mode switch changes the rendered image', async ({ p
 
 test('404 page is bilingual and links home', async ({ page }) => {
   await page.goto('/en/missing-room');
-  await expect(page.locator('h1')).toHaveText('This room is not on the plan.');
-  await expect(page.getByText('Bu oda planda yok.')).toBeVisible();
+  await expect(page.locator('h1')).toHaveText('The room you are looking for could not be found.');
+  await expect(page.getByText('Aradığınız oda bulunamadı.')).toBeVisible();
   await page.getByRole('link', { name: 'Back to homepage' }).click();
   await expect(page).toHaveURL(/\/en$/);
 });

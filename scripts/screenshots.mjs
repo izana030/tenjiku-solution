@@ -59,7 +59,7 @@ await shot('06-desktop-dashboard', DESKTOP, '/kontrol-paneli', { full: true });
 await shot('07-desktop-contact-errors', DESKTOP, '/iletisim', {
   full: true,
   action: async (p) => {
-    await p.getByRole('button', { name: /Formu doğrula/ }).click();
+    await p.getByRole('button', { name: 'Mesajı gönder' }).click();
     await p.waitForTimeout(400);
   },
 });
@@ -69,7 +69,7 @@ await shot('08-desktop-contact-success', DESKTOP, '/iletisim', {
     await p.getByLabel(/^E-posta/).fill('deniz@ornek.com');
     await p.getByLabel(/^Konu/).selectOption('feedback');
     await p.getByLabel(/^Mesaj/).fill('Kontrol paneli simülasyonu anlaşılır olmuş, teşekkürler.');
-    await p.getByRole('button', { name: /Formu doğrula/ }).click();
+    await p.getByRole('button', { name: 'Mesajı gönder' }).click();
     await p.waitForTimeout(1200);
   },
 });

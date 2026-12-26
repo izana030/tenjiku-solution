@@ -26,6 +26,7 @@
   .span-7 { grid-column: auto / span 7; }
   .span-8 { grid-column: auto / span 8; }
   .start-1 { grid-column-start: 1; }
+  .start-6 { grid-column-start: 6; }
   .start-7 { grid-column-start: 7; }
   .start-8 { grid-column-start: 8; }
   .start-9 { grid-column-start: 9; }
@@ -114,25 +115,3 @@
 }
 .plan-rule::before { left: 0; }
 .plan-rule::after { right: 0; }
-
-/* Honest demo notice used on simulated pages */
-.demo-note {
-  display: flex;
-  gap: var(--space-3);
-  align-items: flex-start;
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid #5b4a1f;
-  background: #1c170b;
-  border-radius: var(--radius-md);
-  color: #f6e3b4;
-  font-size: var(--fs-small);
-  line-height: var(--lh-tight);
-}
-.demo-note svg {
-  flex: none;
-  margin-top: 1px;
-  color: var(--color-warning);
-}
-.demo-note strong {
-  color: #fff3d6;
-}

@@ -72,6 +72,17 @@
 .contact-form__row {
   display: grid;
   gap: var(--space-5);
+  align-items: start;
+}
+
+/* Paired fields share one row geometry: label row, then a 48 px control, then messages. */
+.contact-form__row .field {
+  grid-template-rows: auto auto auto;
+  align-content: start;
+}
+
+.contact-form__row .field__top {
+  min-height: 1.5rem;
 }
 
 @media (min-width: 48rem) {
@@ -82,8 +93,15 @@
 
 .contact-form__actions {
   display: flex;
-  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
   padding-top: var(--space-2);
+}
+
+.contact-form__note {
+  font-size: var(--fs-small);
+  color: var(--color-text-subtle);
 }
 
 @media (max-width: 30rem) {

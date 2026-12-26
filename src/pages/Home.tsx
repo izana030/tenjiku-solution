@@ -163,7 +163,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="features__note">{h.features.demoNote}</p>
         </div>
       </section>
 

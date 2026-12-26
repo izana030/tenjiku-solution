@@ -1,5 +1,5 @@
 import { useEffect, useId, useReducer, useState, type CSSProperties } from 'react';
-import { AlertTriangle, Blinds, Fan, Lock, Minus, Plug, Plus, RotateCcw, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { Blinds, Fan, Lock, Minus, Plug, Plus, RotateCcw, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
 import { useI18n } from '../i18n/context';
 import { FloorPlan } from '../components/FloorPlan';
@@ -89,14 +89,8 @@ export default function Dashboard() {
       <header className="page-head dashboard__head">
         <h1>{d.title}</h1>
         <p>{d.lead}</p>
+        <p className="dashboard__note">{d.note}</p>
       </header>
-
-      <div className="demo-note dashboard__note" role="note">
-        <AlertTriangle size={18} aria-hidden="true" />
-        <p>
-          <strong>{d.demoNoteTitle}</strong> {d.demoNote}
-        </p>
-      </div>
 
       {/* ---------- Mode bar ---------- */}
       <section className="panel modebar" aria-labelledby={`${ids}-mode`}>
@@ -317,7 +311,6 @@ export default function Dashboard() {
             <h2 id={`${ids}-energy`} className="panel__title">
               {d.energy.title}
             </h2>
-            <span className="tag">{d.energy.sample}</span>
           </div>
           <p className="panel__hint">{d.energy.lead}</p>
           <div className="energy__layout">

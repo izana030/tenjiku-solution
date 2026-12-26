@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { AlertTriangle, CheckCircle2, Info, Send } from 'lucide-react';
+import { CheckCircle2, Info, Send } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
 import { useI18n } from '../i18n/context';
 import { Button } from '../components/Button';
@@ -90,12 +90,6 @@ export default function Contact() {
 
       <div className="grid contact__grid">
         <aside className="contact__aside span-4">
-          <div className="demo-note" role="note">
-            <AlertTriangle size={18} aria-hidden="true" />
-            <p>
-              <strong>{c.demoNoteTitle}</strong> {c.demoNote}
-            </p>
-          </div>
           <h2 className="contact__aside-title">{c.asideTitle}</h2>
           <ul className="contact__topics">
             {c.asideItems.map((item) => (
@@ -200,14 +194,7 @@ export default function Contact() {
                       onBlur={() => blur('name')}
                     />
                   </FieldShell>
-                  <FieldShell
-                    id={id('email')}
-                    label={c.fields.email}
-                    hint={c.fields.emailHint}
-                    error={errors.email}
-                    required
-                    requiredLabel={c.fields.required}
-                  >
+                  <FieldShell id={id('email')} label={c.fields.email} error={errors.email} required requiredLabel={c.fields.required}>
                     <TextInput
                       id={id('email')}
                       name="email"
@@ -217,7 +204,7 @@ export default function Contact() {
                       value={values.email}
                       placeholder={c.fields.emailPh}
                       aria-invalid={!!errors.email}
-                      aria-describedby={describedBy(id('email'), errors.email, c.fields.emailHint)}
+                      aria-describedby={describedBy(id('email'), errors.email)}
                       aria-required="true"
                       onChange={(e) => change('email', e.target.value)}
                       onBlur={() => blur('email')}
@@ -280,6 +267,7 @@ export default function Contact() {
                   <Button type="submit" size="lg" icon={<Send />} disabled={status === 'checking'} aria-busy={status === 'checking'}>
                     {status === 'checking' ? c.checking : c.submit}
                   </Button>
+                  <p className="contact-form__note">{c.serverNote}</p>
                 </div>
               </motion.form>
             )}

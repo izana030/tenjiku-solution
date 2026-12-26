@@ -2,8 +2,10 @@
   margin-bottom: var(--space-6);
 }
 
-.dashboard__note {
-  margin-bottom: var(--space-6);
+.page-head .dashboard__note {
+  margin-top: var(--space-3);
+  font-size: var(--fs-small);
+  color: var(--color-text-subtle);
 }
 
 .dashboard__grid {

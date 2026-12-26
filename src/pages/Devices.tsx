@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useId, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Info } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useI18n } from '../i18n/context';
@@ -97,10 +96,6 @@ export default function Devices() {
       <header className="page-head">
         <h1>{t.devices.title}</h1>
         <p>{t.devices.lead}</p>
-        <p className="devices-page__note">
-          <Info size={16} aria-hidden="true" />
-          {t.devices.conceptNote}
-        </p>
       </header>
 
       <div className="devices-toolbar">
