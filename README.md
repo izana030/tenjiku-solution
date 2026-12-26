@@ -86,6 +86,10 @@ node scripts/render-assets.mjs    # ürün, özellik ve kat planı renderların�
 
 Cihazlar sayfası `?category=lighting|climate|energy|sensors` ve `?device=<id>` parametrelerini destekler.
 
+**404 sayfasını test etmek için:** `/test404` adresini açın (ör. `http://localhost:5173/test404`;
+İngilizce için `/en/test404`). Sitede tanımlı olmayan her adres aynı özel 404 sayfasını gösterir.
+Üretimde statik sunucu `404.html` dosyasını 404 durum koduyla döndürür.
+
 ## Proje klasörü
 
 ```

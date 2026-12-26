@@ -78,7 +78,7 @@ await shot('08-desktop-contact-success', DESKTOP, '/iletisim', {
     await p.waitForTimeout(1200);
   },
 });
-await shot('09-desktop-404', DESKTOP, '/bu-sayfa-yok');
+await shot('09-desktop-404', DESKTOP, '/test404');
 await shot('10-desktop-home-en', DESKTOP, '/en', { action: hero });
 await shot('11-mobile-home', MOBILE, '/', { full: true, action: hero });
 await shot('12-mobile-menu-open', MOBILE, '/', {
@@ -96,7 +96,7 @@ await shot('14-mobile-device-detail', MOBILE, '/cihazlar', {
 });
 await shot('15-mobile-dashboard', MOBILE, '/kontrol-paneli', { full: true });
 await shot('16-mobile-contact', MOBILE, '/iletisim', { full: true });
-await shot('17-mobile-404', MOBILE, '/en/nowhere', { full: true });
+await shot('17-mobile-404', MOBILE, '/en/test404', { full: true });
 await shot('18-tablet-home', { viewport: { width: 768, height: 1024 }, hasTouch: true }, '/', { full: true, action: hero });
 
 await shot('19-desktop-dashboard-night-effects', DESKTOP, '/kontrol-paneli', {
@@ -119,6 +119,13 @@ await shot('21-mobile-dashboard-plan', MOBILE, '/kontrol-paneli', {
   action: async (p) => {
     await p.locator('.floorplan').scrollIntoViewIfNeeded();
     await p.waitForTimeout(800);
+  },
+});
+
+await shot('22-desktop-devices-hover-detail', DESKTOP, '/cihazlar?device=core-thermostat', {
+  action: async (p) => {
+    await p.locator('.device-card').nth(1).hover();
+    await p.waitForTimeout(2500); // hover transition settles, turntable running in the detail panel
   },
 });
 

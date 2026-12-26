@@ -184,7 +184,14 @@ Metin bloklarının ölçüsü en fazla 44–60 karakterdir (`max-width: 44ch–
   fonu `#1A2140` → `#0C1226`, yumuşak zemin gölgesi); altta padding 24: kategori 12 px 600 büyük harf `#8190A5`, ad Unbounded 18, özet 14 `#A3B0C2`, durum.
   Hover: 3 px yukarı, kenar `#2E3B54`, shadow-2. Seçili: kenar `#7C3AED`, zemin `#140F29`, mor halka.
 - Durum göstergesi: 8 px nokta + kelime + detay. Etkin `#4ADE80`, Beklemede içi boş halka `#8190A5`, Uyarı `#FBBF24`.
-- Detay paneli ve mobil alt sayfa kartla aynı ürün görselini 4:3 olarak üstte gösterir.
+- Kart hover (yalnızca fare/trackpad, hareket azaltma kapalıyken): görsel `scale(1.06) translateY(-4px)
+  rotateX(3deg)`, parlaklık +%7, 900 px perspektif, üzerinden geçen yumuşak beyaz parıltı (%10); 700 ms
+  ease-out. Klavye odağında da aynı. Dokunmatik ekranlarda hover efekti yok.
+- Detay paneli ve mobil alt sayfa kartla aynı ürün görselini 4:3 olarak üstte gösterir; görsel yüklendikten
+  sonra yavaş 3D döner tabla başlar: 36 karelik sprite (`public/images/devices/spin/<id>.webp`, 6 × 6,
+  560×420 kare, −22° … +22°), sinüs eğrisiyle 11 sn'de bir gidiş-dönüş, komşu kareler arası çapraz geçiş.
+  Panel ekran dışındayken durur; hareket azaltma tercihinde yalnızca statik görsel gösterilir.
+  Photoshop'ta statik görseli (orta kare ile aynı poz) kullanın.
 
 ### Kat planı (ana sayfa CTA, kontrol paneli, 404)
 - Oran 400:260 (`public/images/plan/plan-base.webp` ve `plan-lit.webp`, 1600×1040), r 12.
@@ -196,7 +203,10 @@ Metin bloklarının ölçüsü en fazla 44–60 karakterdir (`max-width: 44ch–
   kapıda mor sürgü + 26 px rozet (açıkken amber); perde = salon penceresinde iki kumaş panel
   (açık %7, kapalı %50,5); hava temizleyici = genişleyen camgöbeği halkalar; masa prizi = masada
   sıcak ışık halesi; termostat = menfezlerde turuncu (ısıtma) / mavi (soğutma) dalga çizgileri.
-- 404: banyo koyu kaplama + 2 px kesik mor çerçeve ve "?".
+- 404: altı oda (banyo dahil) normal görünür. Plan alanı 510 × 260 birime genişler (zemin `#050714`);
+  evin sağ dış duvarının yanında (x 410–498, y 48–176) 2 px kesik `#B79CFF` çerçeveli, %8 mor dolgulu
+  hayali oda ve ortasında Unbounded "?" (24–48 px); yatak odası duvarından ona uzanan kesik çizgili eşik.
+  Oda etiketleri aktif dildedir.
 
 ### Termostat kadranı (ana sayfa)
 - Görsel: `climate.webp` kare kırpılmış; kadran termostatın cam yüzüne oturur (görsel genişliğinin %41'i,
@@ -240,8 +250,9 @@ solda 12 px telif "© 2026 TENJIKU SOLUTION — Tüm hakları saklıdır." / "Al
 **İletişim:** sayfa başlığı → sol (1–4) "Ne yazabilirsiniz?", zorunlu alan notu → sağ (6–12) form:
 Ad soyad + E-posta (yan yana, eşit), Konu, Mesaj, "Mesajı gönder" + sunucu notu. Durumlar: hata özeti, başarı paneli.
 
-**404:** solda dış çizgili "404", "Aradığınız oda bulunamadı.", açıklama, ince çizgi altında İngilizce metin, "Ana sayfaya dön";
-sağda banyosu kesik çizgili "?" ile kapatılmış gerçekçi kat planı.
+**404:** solda dış çizgili "404", başlık ("Aradığınız oda bulunamadı." / "The room you are looking for could not be found."
+— yalnızca aktif dil), açıklama, "Ana sayfaya dön"; sağda altı odalı kat planı ve evin dışında kesik çizgili hayali oda.
+Test adresi: `/test404` (İngilizce `/en/test404`).
 
 ## 8. Katman yapısı ve Layer Comps önerisi
 
@@ -297,7 +308,7 @@ Photoshop tasarımında 3D sahne yerine sabit render kullanın:
 | `04-desktop-devices.png`, `05-desktop-devices-filtered.png` | Akıllı cihazlar, filtre + detay |
 | `06-desktop-dashboard.png` | Kontrol paneli |
 | `07-desktop-contact-errors.png`, `08-desktop-contact-success.png` | İletişim durumları |
-| `09-desktop-404.png`, `17-mobile-404.png` | 404 |
+| `09-desktop-404.png`, `17-mobile-404.png` | 404 (`/test404`, `/en/test404`): tek dil, hayali oda |
 | `10-desktop-home-en.png` | İngilizce ana sayfa |
 | `11-mobile-home.png`, `12-mobile-menu-open.png` | Mobil ana sayfa, açık menü |
 | `13-mobile-devices.png`, `14-mobile-device-detail.png` | Mobil cihazlar ve detay |
@@ -306,6 +317,7 @@ Photoshop tasarımında 3D sahne yerine sabit render kullanın:
 | `19-desktop-dashboard-night-effects.png` | Gece modu: alarm, kilit, perde, masa lambası, ısıtma akışı plan üzerinde |
 | `20-desktop-home-thermostat.png` | Termostat renderı üzerinde sürüklenebilir kadran |
 | `21-mobile-dashboard-plan.png` | Mobilde kat planı ve oda etiketleri |
+| `22-desktop-devices-hover-detail.png` | Kart hover derinliği ve detay panelinde döner tabla |
 
 ## 11. Görsel kaynakları
 
@@ -314,6 +326,7 @@ Tüm raster görseller bu projenin kodundan üretildi; stok fotoğraf veya yapay
 | Görsel | Kaynak sahne | Üretim |
 |---|---|---|
 | `public/images/devices/*.webp` | `render-lab/products.tsx` + `render-lab/kit.tsx` (stüdyo) | `scripts/render-assets.mjs` |
+| `public/images/devices/spin/*.webp` | `render-lab/products.tsx` (model −22° … +22° döndürülerek) | `scripts/render-turntables.mjs` |
 | `public/images/features/*.webp` | `render-lab/scenes.tsx` | `scripts/render-assets.mjs` |
 | `public/images/plan/*.webp` | `render-lab/plan.tsx` | `scripts/render-assets.mjs` |
 | `public/images/hero-house-*.webp`, `public/og/*.jpg` | `src/three/Villa.tsx`, sitenin sayfaları | `scripts/make-images.mjs` |

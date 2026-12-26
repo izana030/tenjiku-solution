@@ -29,7 +29,7 @@ Bu liste 2. revizyondan (gerçekçi görseller, villa modeli, etkileşimler) son
 - [x] Filtreler, cihaz sayıları, ürün seçimi ve mobil detay sayfası korunarak 12 cihazın tamamı ürün renderlarıyla
 - [x] Kontrol paneli: ışık, parlaklık, sıcaklık, cihazlar, modlar, enerji grafiği, localStorage, varsayılana dönme; cihaz etkileri plan üzerinde anlık görünür
 - [x] İletişim: doğrulama, hata özeti, "Mesajı gönder"; sunucuya gönderim yapılmadığı yalnızca form alanında kısa notla belirtilir, başarı paneli gönderilmiş gibi göstermez
-- [x] 404: "Aradığınız oda bulunamadı." / "The room you are looking for could not be found."
+- [x] 404: "Aradığınız oda bulunamadı." / "The room you are looking for could not be found." — yalnızca aktif dil, oda adları aktif dilde; altı oda korunur, evin dışında mor kesik çizgili hayali oda ve "?"; test adresi `/test404`
 - [x] Türkçe varsayılan, eksiksiz İngilizce; dil değişimi sayfayı ve sorguyu korur, tercih hatırlanır; dil seçimi header ve mobil menüde
 - [x] Profesyonel içerik dili: büyük demo kutuları, "(demo)" ifadeleri, üniversite/proje ifadeleri kaldırıldı
 
@@ -47,6 +47,7 @@ Bu liste 2. revizyondan (gerçekçi görseller, villa modeli, etkileşimler) son
 - [x] 3D: kamera girişi, yavaş otomatik dönüş, Ev/Gece/Kapalı arasında yumuşak ışık geçişi, hareketli havuz suyu
 - [x] Kontrol paneli: perde açılıp kapanma, hava temizleyici akışı, ısıtma/soğutma hava akışı, alarm nabzı, kilit sürgüsü, masa lambası
 - [x] Parlaklık slider'ı salon renderında anlık ışık değişimi; termostat kadranı sürüklemede gecikmesiz
+- [x] Ürün görsellerinde hafif hover derinliği ve parıltı (yalnızca fare cihazlarında); seçili cihaz detayında 36 karelik yavaş 3D döner tabla (görünmezken durur, hareket azaltmada statik)
 - [x] `prefers-reduced-motion`: animasyonlar durur, durumlar statik olarak gösterilir; 3D otomatik dönüş yok
 
 ## 6. Erişilebilirlik — 10 puan
@@ -82,6 +83,7 @@ Bu liste 2. revizyondan (gerçekçi görseller, villa modeli, etkileşimler) son
 |---|---|---|
 | 3D villa | Proje için yazılmış prosedürel geometri ve canvas dokuları (`src/three/Villa.tsx`, `src/three/textures.ts`) | Proje kodu |
 | Ürün görselleri `public/images/devices/*.webp` (12) | `render-lab/products.tsx` modelleri, `render-lab/kit.tsx` stüdyo ışığı; `scripts/render-assets.mjs` ile WebP | Proje çıktısı |
+| Döner tabla sprite'ları `public/images/devices/spin/*.webp` (12) | Aynı ürün modelleri, 36 açı; `scripts/render-turntables.mjs` | Proje çıktısı |
 | Özellik görselleri `public/images/features/*.webp` | `render-lab/scenes.tsx` iç mekân sahneleri (salon gece/aydınlık, termostat duvarı, elektrik panosu, giriş) | Proje çıktısı |
 | Kat planı `public/images/plan/*.webp` | `render-lab/plan.tsx` kuş bakışı ortografik render (gece tabanı ve aydınlık) | Proje çıktısı |
 | Hero posteri ve OG görselleri | Villa sahnesi ve sitenin sayfaları, `scripts/make-images.mjs` | Proje çıktısı |
@@ -122,7 +124,7 @@ kısmına dahil değildir; hero'daki WebP poster LCP öğesidir.
 
 - `npm run build`: başarılı (TypeScript strict, `render-lab` dahil tip kontrolü)
 - `npm run lint`: 0 hata, 0 uyarı
-- Playwright: **75 geçti, 3 bilinçli atlandı**, 0 başarısız — 3 proje: 1440 / 768 / 390. 2. revizyonla eklenen testler:
+- Playwright: **85 geçti, 5 bilinçli atlandı**, 0 başarısız (son revizyonla 404 tek dil/hayali oda, `/test404`, döner tabla, hover ve reduced-motion testleri eklendi) — 3 proje: 1440 / 768 / 390. 2. revizyonla eklenen testler:
   termostat kadranı (sürükleme, halkaya tıklama, klavye, artı/eksi), parlaklığın render ışığını değiştirmesi,
   kontrol paneli cihaz efektleri ve modların eş zamanlı güncellemesi, kart ve detayda aynı ürün görseli,
   footer'da dil seçicinin olmaması ve telif metni, iletişim kutularının eşit boyut ve hizası

@@ -188,12 +188,26 @@ test('3D scene loads and the mode switch changes the rendered image', async ({ p
   await expect(page.locator('.hero-stage__poster img')).toHaveAttribute('alt', /modern villa/);
 });
 
-test('404 page is bilingual and links home', async ({ page }) => {
+test('404 page shows only the active language, localised rooms and the imaginary room', async ({ page }) => {
   await page.goto('/en/missing-room');
   await expect(page.locator('h1')).toHaveText('The room you are looking for could not be found.');
-  await expect(page.getByText('Aradığınız oda bulunamadı.')).toBeVisible();
+  await expect(page.getByText('Aradığınız oda bulunamadı.')).toHaveCount(0);
+  const labels = page.locator('.floorplan__label');
+  await expect(labels).toHaveCount(6);
+  await expect(labels.filter({ hasText: 'Bathroom' })).toHaveCount(1);
+  await expect(labels.filter({ hasText: 'Banyo' })).toHaveCount(0);
+  await expect(page.locator('.ghost-plan__room')).toBeVisible();
+  await expect(page.locator('.ghost-plan__room')).toHaveText('?');
   await page.getByRole('link', { name: 'Back to homepage' }).click();
   await expect(page).toHaveURL(/\/en$/);
+});
+
+test('/test404 opens the Turkish 404 page', async ({ page }) => {
+  await page.goto('/test404');
+  await expect(page.locator('h1')).toHaveText('Aradığınız oda bulunamadı.');
+  await expect(page.getByText('The room you are looking for could not be found.')).toHaveCount(0);
+  await expect(page.locator('.floorplan__label').filter({ hasText: 'Banyo' })).toHaveCount(1);
+  await expect(page.locator('.ghost-plan__room')).toBeVisible();
 });
 
 test('keyboard: skip link moves focus to main content', async ({ page }) => {
@@ -357,5 +371,38 @@ test.describe('revision 2 interactions', () => {
     const e2 = (await page.getByLabel(/^E-posta/).boundingBox())!;
     if ((page.viewportSize()?.width ?? 0) >= 768) expect(Math.abs(n2.y - e2.y)).toBeLessThan(1);
     await expect(page.getByText('Bu form mesajları bir sunucuya iletmez.')).toBeVisible();
+  });
+});
+
+test.describe('device image motion', () => {
+  test('detail view starts a slow turntable over the still render', async ({ page }) => {
+    // the ?device= link opens the aside on desktop and the bottom sheet on smaller screens
+    await page.goto('/cihazlar?device=smart-plug');
+    const spin = page.locator('#device-detail canvas.device-detail__spin');
+    await expect(spin).toHaveClass(/is-ready/, { timeout: 15_000 });
+    await expect(page.locator('#device-detail img[src="/images/devices/smart-plug.webp"]')).toHaveAttribute('alt', 'Akıllı Priz');
+    // the turntable keeps moving
+    const a = await spin.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    await page.waitForTimeout(900);
+    const b = await spin.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    expect(a).not.toBe(b);
+  });
+
+  test('card image gains depth on hover (pointer devices)', async ({ page }) => {
+    await page.goto('/cihazlar');
+    const canHover = await page.evaluate(() => matchMedia('(hover: hover)').matches);
+    test.skip(!canHover, 'hover effects only exist on pointer devices');
+    const img = page.locator('.device-card').first().locator('img');
+    await page.locator('.device-card').first().hover();
+    await expect.poll(async () => img.evaluate((el) => getComputedStyle(el).transform)).not.toBe('none');
+  });
+
+  test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('no turntable and no hover transform', async ({ page }) => {
+      await page.goto('/cihazlar?device=smart-plug');
+      await expect(page.locator('#device-detail img[src="/images/devices/smart-plug.webp"]')).toBeVisible();
+      await expect(page.locator('#device-detail canvas')).toHaveCount(0);
+    });
   });
 });
