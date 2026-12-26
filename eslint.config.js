@@ -18,6 +18,15 @@ export default tseslint.config(
     },
   },
   {
+    // offline render tool for the site's images: builds three.js scenes imperatively
+    files: ['render-lab/**/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      'react-hooks/immutability': 'off',
+      'react-hooks/purity': 'off',
+    },
+  },
+  {
     files: ['src/router.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
