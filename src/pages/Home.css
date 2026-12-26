@@ -9,9 +9,10 @@
 
 .hero-stage {
   position: relative;
-  height: 58svh;
-  min-height: 340px;
-  max-height: 560px;
+  /* sized by width so the villa is framed without wasting the first screen */
+  aspect-ratio: 6 / 5;
+  max-height: 62svh;
+  width: 100%;
   background:
     radial-gradient(120% 80% at 60% 30%, #141b3a 0%, var(--color-bg) 65%);
   overflow: hidden;
@@ -174,8 +175,8 @@
 
 @media (min-width: 48rem) {
   .hero-stage {
-    height: 62svh;
-    max-height: 680px;
+    aspect-ratio: 16 / 10;
+    max-height: 64svh;
   }
 }
 
@@ -191,6 +192,7 @@
     position: absolute;
     inset: 0;
     height: auto;
+    aspect-ratio: auto;
     max-height: none;
     z-index: -2;
   }
