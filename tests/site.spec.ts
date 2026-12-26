@@ -168,6 +168,7 @@ test('device filters and detail view work', async ({ page }) => {
 });
 
 test('3D scene loads and the mode switch changes the rendered image', async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -175,15 +176,16 @@ test('3D scene loads and the mode switch changes the rendered image', async ({ p
   await expect(stage).toHaveClass(/is-ready/, { timeout: 30_000 });
   await expect(page.locator('.hero-stage canvas')).toHaveCount(1);
   await page.waitForTimeout(3500);
-  const before = await page.locator('.hero-stage canvas').screenshot();
+  const clip = (await page.locator('.hero-stage canvas').boundingBox())!;
+  const before = await page.screenshot({ clip });
   await page.getByRole('radio', { name: 'Kapalı' }).click();
   await expect(page.getByRole('radio', { name: 'Kapalı' })).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('.hero__mode-desc')).toContainText('Tüm aydınlatma kapalı');
   await page.waitForTimeout(2500);
-  const after = await page.locator('.hero-stage canvas').screenshot();
+  const after = await page.screenshot({ clip });
   expect(Buffer.compare(before, after)).not.toBe(0);
   // the still alternative is always present for assistive tech and no-WebGL devices
-  await expect(page.locator('.hero-stage__poster img')).toHaveAttribute('alt', /modern akıllı ev/);
+  await expect(page.locator('.hero-stage__poster img')).toHaveAttribute('alt', /modern villa/);
 });
 
 test('404 page is bilingual and links home', async ({ page }) => {
@@ -212,5 +214,148 @@ test.describe('reduced motion', () => {
     await page.getByRole('radio', { name: 'Gece' }).click();
     await expect(page.getByRole('radio', { name: 'Gece' })).toHaveAttribute('aria-checked', 'true');
     expect(errors).toEqual([]);
+  });
+});
+
+test.describe('revision 2 interactions', () => {
+  test('thermostat dial: drag, tap on the ring and keyboard', async ({ page }) => {
+    await page.goto('/');
+    const dial = page.locator('.dial__svg');
+    await dial.scrollIntoViewIfNeeded();
+    await expect(dial).toBeVisible();
+    const slider = page.getByRole('slider', { name: 'Hedef sıcaklık' });
+    await expect(slider).toHaveAttribute('aria-valuenow', '22');
+    const box = (await dial.boundingBox())!;
+    const at = (deg: number, r = 0.4) => ({
+      x: box.x + box.width / 2 + Math.cos((deg * Math.PI) / 180) * box.width * r,
+      y: box.y + box.height / 2 + Math.sin((deg * Math.PI) / 180) * box.height * r,
+    });
+    // tap on the ring near the start of the arc → minimum
+    const start = at(152);
+    await page.mouse.click(start.x, start.y);
+    await expect(slider).toHaveAttribute('aria-valuenow', '16');
+    // drag along the ring to the top (270° = middle of the arc → 22 °C)
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    for (const deg of [180, 210, 240, 270]) {
+      const p = at(deg);
+      await page.mouse.move(p.x, p.y, { steps: 3 });
+    }
+    await page.mouse.up();
+    await expect(slider).toHaveAttribute('aria-valuenow', '22');
+    // keyboard
+    await slider.focus();
+    await page.keyboard.press('ArrowUp');
+    await expect(slider).toHaveAttribute('aria-valuenow', '22.5');
+    await page.keyboard.press('PageUp');
+    await expect(slider).toHaveAttribute('aria-valuenow', '24.5');
+    await page.keyboard.press('End');
+    await expect(slider).toHaveAttribute('aria-valuenow', '28');
+    await page.keyboard.press('Home');
+    await expect(slider).toHaveAttribute('aria-valuenow', '16');
+    // the +/- buttons still work
+    await page.getByRole('button', { name: 'Sıcaklığı artır' }).click();
+    await expect(slider).toHaveAttribute('aria-valuenow', '16.5');
+  });
+
+  test('lighting brightness changes the rendered room light', async ({ page }) => {
+    await page.goto('/');
+    const range = page.getByLabel('Salon parlaklığı');
+    await range.scrollIntoViewIfNeeded();
+    const lit = page.locator('.instrument__lit');
+    await range.fill('100');
+    await expect(lit).toHaveCSS('opacity', '1');
+    await range.fill('0');
+    await expect(lit).toHaveCSS('opacity', '0');
+    await range.fill('40');
+    await expect(lit).toHaveCSS('opacity', '0.4');
+  });
+
+  test('control panel shows device effects on the plan and modes sync them', async ({ page }) => {
+    await page.goto('/kontrol-paneli');
+    await page.evaluate(() => localStorage.removeItem('tenjiku.dashboard.v1'));
+    await page.reload();
+    // home preset: unlocked, alarm off, blinds open, purifier and plug on
+    await expect(page.locator('.fx-lock')).not.toHaveClass(/is-locked/);
+    await expect(page.locator('.fx-alarm')).not.toHaveClass(/is-on/);
+    await expect(page.locator('.fx-blinds')).not.toHaveClass(/is-closed/);
+    await expect(page.locator('.fx-purifier')).toHaveClass(/is-on/);
+    await expect(page.locator('.fx-lamp')).toHaveClass(/is-on/);
+
+    await page.getByRole('switch', { name: 'Ön kapı kilidi' }).click();
+    await expect(page.locator('.fx-lock')).toHaveClass(/is-locked/);
+    await page.getByRole('switch', { name: 'Güvenlik alarmı' }).click();
+    await expect(page.locator('.fx-alarm')).toHaveClass(/is-on/);
+    await page.getByRole('switch', { name: 'Salon perdeleri' }).click();
+    await expect(page.locator('.fx-blinds')).toHaveClass(/is-closed/);
+    await page.getByRole('switch', { name: 'Hava temizleyici' }).click();
+    await expect(page.locator('.fx-purifier')).not.toHaveClass(/is-on/);
+    await page.getByRole('switch', { name: 'Çalışma masası prizi' }).click();
+    await expect(page.locator('.fx-lamp')).not.toHaveClass(/is-on/);
+
+    // heating and cooling airflow
+    await page.getByRole('radio', { name: 'Isıtma' }).check();
+    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Hedef sıcaklığı 0,5 °C artır' }).click();
+    await expect(page.locator('.fx-vent').first()).toHaveClass(/is-heat/);
+    await page.getByRole('radio', { name: 'Soğutma' }).check();
+    for (let i = 0; i < 10; i++) await page.getByRole('button', { name: 'Hedef sıcaklığı 0,5 °C azalt' }).click();
+    await expect(page.locator('.fx-vent').first()).toHaveClass(/is-cool/);
+    await page.getByRole('radio', { name: 'Kapalı' }).check();
+    await expect(page.locator('.fx-vent').first()).not.toHaveClass(/is-(heat|cool)/);
+
+    // a mode updates devices and their visuals together
+    await page.getByRole('button', { name: 'Ev', exact: true }).click();
+    await expect(page.locator('.fx-alarm')).not.toHaveClass(/is-on/);
+    await page.getByRole('button', { name: 'Gece', exact: true }).click();
+    await expect(page.locator('.fx-alarm')).toHaveClass(/is-on/);
+    await expect(page.locator('.fx-lock')).toHaveClass(/is-locked/);
+    await expect(page.locator('.fx-blinds')).toHaveClass(/is-closed/);
+    await expect(page.getByRole('switch', { name: 'Güvenlik alarmı' })).toHaveAttribute('aria-checked', 'true');
+
+    // brightness drives the room's lit layer
+    await page.getByRole('button', { name: 'Ev', exact: true }).click();
+    await page.getByLabel('Salon parlaklığı').fill('10');
+    const living = page.locator('.floorplan__lit').first();
+    await expect(living).toHaveCSS('opacity', '0.37');
+  });
+
+  test('device cards and the detail view share the same product render', async ({ page }) => {
+    await page.goto('/cihazlar?device=core-thermostat');
+    const card = page.locator('.device-card', { hasText: 'Core Termostat' }).locator('img');
+    await expect(card).toHaveAttribute('src', '/images/devices/core-thermostat.webp');
+    const loaded = await card.evaluate(async (img: HTMLImageElement) => {
+      img.loading = 'eager';
+      await img.decode().catch(() => undefined);
+      return img.naturalWidth;
+    });
+    expect(loaded).toBeGreaterThan(0);
+    if ((page.viewportSize()?.width ?? 0) >= 1200) {
+      await expect(page.locator('#device-detail img')).toHaveAttribute('src', '/images/devices/core-thermostat.webp');
+    }
+  });
+
+  test('footer has no language switcher and shows the copyright', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.site-footer .lang-switch')).toHaveCount(0);
+    await expect(page.locator('.site-footer')).toContainText('TENJIKU SOLUTION — Tüm hakları saklıdır.');
+    await page.goto('/en');
+    await expect(page.locator('.site-footer')).toContainText('TENJIKU SOLUTION — All rights reserved.');
+    await expect(page.locator('.site-footer')).not.toContainText(/university|üniversite/i);
+  });
+
+  test('contact name and email fields share size and alignment', async ({ page }) => {
+    await page.goto('/iletisim');
+    const name = (await page.getByLabel(/^Ad soyad/).boundingBox())!;
+    const email = (await page.getByLabel(/^E-posta/).boundingBox())!;
+    expect(Math.abs(name.height - email.height)).toBeLessThan(1);
+    if ((page.viewportSize()?.width ?? 0) >= 768) {
+      expect(Math.abs(name.width - email.width)).toBeLessThan(1);
+      expect(Math.abs(name.y - email.y)).toBeLessThan(1);
+    }
+    await page.getByRole('button', { name: 'Mesajı gönder' }).click();
+    const n2 = (await page.getByLabel(/^Ad soyad/).boundingBox())!;
+    const e2 = (await page.getByLabel(/^E-posta/).boundingBox())!;
+    if ((page.viewportSize()?.width ?? 0) >= 768) expect(Math.abs(n2.y - e2.y)).toBeLessThan(1);
+    await expect(page.getByText('Bu form mesajları bir sunucuya iletmez.')).toBeVisible();
   });
 });
