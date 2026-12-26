@@ -1,0 +1,26 @@
+{
+  "name": "TENJIKU SOLUTION Smart Home — Night Plan",
+  "source": "src/styles/tokens.css",
+  "color": {
+    "bg": "#080B14", "bgDeep": "#05070D", "surface": "#111827", "surface2": "#172033", "surface3": "#1E293B",
+    "line": "#1F2A3D", "lineStrong": "#2E3B54", "plan": "#3B4A66",
+    "text": "#F1F5F9", "textMuted": "#A3B0C2", "textSubtle": "#8190A5",
+    "violet": "#7C3AED", "violetHover": "#8B4CF6", "violetPress": "#6D28D9", "violetText": "#B79CFF", "violetSoft": "#2A1857",
+    "cyan": "#22D3EE", "cyanSoft": "#0B3340", "lamp": "#FCD9A0",
+    "success": "#4ADE80", "warning": "#FBBF24", "danger": "#F87171"
+  },
+  "font": { "display": "Unbounded Variable", "body": "Figtree Variable", "mono": "JetBrains Mono" },
+  "fontSize": {
+    "mobile": { "display": 40, "h1": 34, "h2": 28, "h3": 20, "lead": 18, "body": 16, "small": 14, "micro": 12 },
+    "tablet": { "display": 56, "h1": 44, "h2": 34, "h3": 22, "lead": 19 },
+    "desktop": { "display": 76, "h1": 56, "h2": 42, "h3": 24, "lead": 20 }
+  },
+  "space": [4, 8, 12, 16, 24, 32, 48, 64, 96, 128],
+  "radius": { "xs": 4, "sm": 8, "md": 12, "lg": 20, "pill": 999 },
+  "grid": {
+    "desktop": { "width": 1440, "columns": 12, "column": 88, "gutter": 24, "margin": 60 },
+    "tablet": { "width": 768, "columns": 8, "column": 72, "gutter": 16, "margin": 40 },
+    "mobile": { "width": 390, "columns": 4, "column": 75.5, "gutter": 16, "margin": 20 }
+  },
+  "motion": { "ease": "cubic-bezier(0.16, 1, 0.3, 1)", "durations": [160, 240, 420, 700] }
+}

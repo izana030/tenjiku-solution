@@ -363,11 +363,7 @@
   display: grid;
   gap: var(--space-5);
   padding: var(--space-5);
-  background:
-    linear-gradient(var(--color-line) 1px, transparent 1px) -1px -1px / 32px 32px,
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px) -1px -1px / 32px 32px,
-    var(--color-surface);
-  background-blend-mode: normal;
+  background: var(--color-surface);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-2);

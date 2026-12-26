@@ -10,7 +10,10 @@
     "preview": "vite preview --port 4173",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "images": "node scripts/make-images.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.0",
@@ -42,5 +45,8 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

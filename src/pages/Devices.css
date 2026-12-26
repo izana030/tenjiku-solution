@@ -1,5 +1,9 @@
 .devices-page .page-head {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
+}
+
+.devices-page .page-head p {
+  margin-top: var(--space-3);
 }
 
 .devices-page__note {

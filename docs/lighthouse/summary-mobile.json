@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-26T10:45:46.672Z",
+  "lighthouse": "13.9.1",
+  "preset": "mobile (default, simulated throttling)",
+  "base": "http://localhost:4173",
+  "rows": [
+    {
+      "page": "/",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "2.3 s",
+      "tbt": "30 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/cihazlar",
+      "performance": 91,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.5 s",
+      "tbt": "20 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/kontrol-paneli",
+      "performance": 91,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.5 s",
+      "tbt": "20 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/iletisim",
+      "performance": 92,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.3 s",
+      "tbt": "10 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/en",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.9 s",
+      "tbt": "10 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/bilinmeyen-sayfa",
+      "performance": 89,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 63,
+      "lcp": "3.8 s",
+      "tbt": "20 ms",
+      "cls": "0"
+    }
+  ]
+}
