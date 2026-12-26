@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-26T15:56:03.358Z",
+  "lighthouse": "13.9.1",
+  "preset": "desktop",
+  "base": "https://tenjikusolution.com",
+  "rows": [
+    {
+      "page": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.7 s",
+      "tbt": "0 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/cihazlar",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.7 s",
+      "tbt": "0 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/kontrol-paneli",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "tbt": "0 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/iletisim",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.8 s",
+      "tbt": "0 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/en",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.7 s",
+      "tbt": "0 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/en/devices",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "tbt": "0 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/en/dashboard",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "tbt": "0 ms",
+      "cls": "0"
+    },
+    {
+      "page": "/en/contact",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.7 s",
+      "tbt": "0 ms",
+      "cls": "0"
+    }
+  ]
+}

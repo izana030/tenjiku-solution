@@ -1,0 +1,17 @@
+{"page":"/","status":200,"title":"TENJIKU SOLUTION | Smart Home — Akıllı yaşam, yeniden tanımlandı.","description":true,"canonical":"https://tenjikusolution.com/","hreflang":"tr,en,x-default","og":10,"twitter":4,"jsonLd":3,"lang":"tr"}
+{"page":"/cihazlar","status":200,"title":"Akıllı Cihazlar — TENJIKU SOLUTION | Smart Home","description":true,"canonical":"https://tenjikusolution.com/cihazlar","hreflang":"tr,en,x-default","og":10,"twitter":4,"jsonLd":3,"lang":"tr"}
+{"page":"/kontrol-paneli","status":200,"title":"Kontrol Paneli — TENJIKU SOLUTION | Smart Home","description":true,"canonical":"https://tenjikusolution.com/kontrol-paneli","hreflang":"tr,en,x-default","og":10,"twitter":4,"jsonLd":3,"lang":"tr"}
+{"page":"/iletisim","status":200,"title":"İletişim — TENJIKU SOLUTION | Smart Home","description":true,"canonical":"https://tenjikusolution.com/iletisim","hreflang":"tr,en,x-default","og":10,"twitter":4,"jsonLd":3,"lang":"tr"}
+{"page":"/en","status":200,"title":"TENJIKU SOLUTION | Smart Home — Smart Living. Redefined.","description":true,"canonical":"https://tenjikusolution.com/en","hreflang":"tr,en,x-default","og":10,"twitter":4,"jsonLd":3,"lang":"en"}
+{"page":"/en/devices","status":200,"title":"Smart Devices — TENJIKU SOLUTION | Smart Home","description":true,"canonical":"https://tenjikusolution.com/en/devices","hreflang":"tr,en,x-default","og":10,"twitter":4,"jsonLd":3,"lang":"en"}
+{"page":"/en/dashboard","status":200,"title":"Control Panel — TENJIKU SOLUTION | Smart Home","description":true,"canonical":"https://tenjikusolution.com/en/dashboard","hreflang":"tr,en,x-default","og":10,"twitter":4,"jsonLd":3,"lang":"en"}
+{"page":"/en/contact","status":200,"title":"Contact — TENJIKU SOLUTION | Smart Home","description":true,"canonical":"https://tenjikusolution.com/en/contact","hreflang":"tr,en,x-default","og":10,"twitter":4,"jsonLd":3,"lang":"en"}
+{"path":"/test404","status":404,"oldDomain":false}
+{"path":"/en/test404","status":404,"oldDomain":false}
+{"path":"/robots.txt","status":200,"oldDomain":false}
+{"path":"/sitemap.xml","status":200,"oldDomain":false}
+{"path":"/llms.txt","status":200,"oldDomain":false}
+{"path":"/site.webmanifest","status":200,"oldDomain":false}
+{"path":"/og/og-home.jpg","status":200,"oldDomain":false}
+checked 33 internal URLs
+no problems
