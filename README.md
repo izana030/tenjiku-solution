@@ -10,7 +10,9 @@ teknoloji markasıdır. Bu proje, markanın akıllı ev hattı **Smart Home** i�
 > ve iletişim formu hiçbir sunucuya mesaj göndermez. Sitede gerçek müşteri, fiyat, puan veya adres
 > bilgisi yoktur.
 
-**Canlı site:** _henüz yayınlanmadı — Cloudflare Pages adresi buraya eklenecek_ (`https://…pages.dev`)
+**Canlı site:** [https://tenjikusolution.com](https://tenjikusolution.com) (İngilizce: [https://tenjikusolution.com/en](https://tenjikusolution.com/en))
+
+**Kaynak kod:** [github.com/izana030/tenjiku-solution](https://github.com/izana030/tenjiku-solution)
 
 ---
 
@@ -67,11 +69,22 @@ Testler ve ölçümler (önce `npm run build`):
 npx playwright install chromium   # bir kez (bu projede PLAYWRIGHT_BROWSERS_PATH=0 ile node_modules içine kuruldu)
 npm run test:e2e                  # 3 genişlikte (1440/768/390) uçtan uca testler
 npm run preview                   # ayrı terminalde açık kalsın
-npm run lighthouse                # mobil Lighthouse → docs/lighthouse/
+npm run lighthouse                # mobil Lighthouse → docs/lighthouse/local/
 node scripts/lighthouse.mjs --desktop
 npm run screenshots               # docs/screenshots/ altındaki referans görüntüler
 npm run images                    # hero posteri, OG görselleri ve ikonları yeniden üretir (npm run dev açıkken)
 node scripts/render-assets.mjs    # ürün, özellik ve kat planı renderlarını yeniden üretir (npm run dev açıkken)
+```
+
+Canlı site kontrolleri (yerel sunucu gerekmez):
+
+```bash
+BASE_URL=https://tenjikusolution.com npm run test:e2e        # aynı Playwright testleri canlı sitede
+node scripts/check-live.mjs                                    # durum kodları, SEO etiketleri, iç bağlantılar → docs/live-check.txt
+node scripts/lighthouse.mjs https://tenjikusolution.com        # canlı mobil Lighthouse → docs/lighthouse/live/
+node scripts/lighthouse.mjs https://tenjikusolution.com --desktop
+PLAYWRIGHT_BROWSERS_PATH=0 node scripts/lighthouse-report.mjs  # HTML raporlar ve puan ekran görüntüleri
+node scripts/screenshots.mjs https://tenjikusolution.com       # referans ekran görüntüleri canlı siteden
 ```
 
 ## Sayfa yapısı
@@ -86,8 +99,8 @@ node scripts/render-assets.mjs    # ürün, özellik ve kat planı renderların�
 
 Cihazlar sayfası `?category=lighting|climate|energy|sensors` ve `?device=<id>` parametrelerini destekler.
 
-**404 sayfasını test etmek için:** `/test404` adresini açın (ör. `http://localhost:5173/test404`;
-İngilizce için `/en/test404`). Sitede tanımlı olmayan her adres aynı özel 404 sayfasını gösterir.
+**404 sayfasını test etmek için:** `/test404` adresini açın (ör. [https://tenjikusolution.com/test404](https://tenjikusolution.com/test404)
+veya yerelde `http://localhost:5173/test404`; İngilizce için `/en/test404`). Sitede tanımlı olmayan her adres aynı özel 404 sayfasını gösterir.
 Üretimde statik sunucu `404.html` dosyasını 404 durum koduyla döndürür.
 
 ## Proje klasörü
@@ -103,13 +116,17 @@ src/
   data/           devices.ts, home.ts (kat planı ve örnek enerji verisi)
   styles/         tokens.css, base.css, layout.css, controls.css
 render-lab/       yalnızca geliştirme: ürün, iç mekân ve kat planı render sahneleri (üretime girmez)
-scripts/          prerender, görsel ve render üretimi, ekran görüntüsü, Lighthouse
+scripts/          prerender, görsel ve render üretimi, ekran görüntüsü, Lighthouse, canlı site kontrolü
 tests/            Playwright testleri
-docs/             DESIGN-GUIDE.md, FINAL-CHECKLIST.md, screenshots/, lighthouse/
+docs/             DESIGN-GUIDE.md, FINAL-CHECKLIST.md, screenshots/, lighthouse/ (live, local), live-check.txt
 public/           favicon, ikonlar, manifest, images/ (WebP), og/ (paylaşım görselleri), _headers
 ```
 
 ## Yayına alma (statik barındırma)
+
+Site Cloudflare Pages'te yayında ve GitHub deposuna bağlı: `main` dalına yapılan her push otomatik
+olarak derlenip `https://tenjikusolution.com` adresine dağıtılır.
+
 
 `npm run build` çıktısı (`dist/`) tamamen statiktir. Her rota `cihazlar.html` gibi ayrı bir dosya
 olarak üretilir; Cloudflare Pages ve Netlify bu dosyaları yönlendirme olmadan temiz URL'de sunar.
@@ -120,9 +137,8 @@ Tanımsız yollar için `404.html` 404 durum koduyla döner.
 
 **Netlify / Vercel / GitHub Pages:** aynı build komutu ve `dist` klasörü yeterlidir.
 
-Yayından sonra gerçek alan adını `src/i18n/seo.ts` içindeki `SITE_URL` değişkenine yazıp yeniden
-derleyin; canonical, Open Graph, sitemap, robots ve llms.txt bu değerden üretilir. Şu anki değer
-planlanan Cloudflare Pages adıdır ve henüz yayında değildir.
+Alan adı `src/i18n/seo.ts` içindeki `SITE_URL` değişkenindedir (`https://tenjikusolution.com`);
+canonical, hreflang, Open Graph, Twitter Cards, JSON-LD, sitemap, robots ve llms.txt bu değerden üretilir.
 
 ## Kullanılan yapay zekâ araçları ve skills
 
