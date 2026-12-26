@@ -1,0 +1,32 @@
+.card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.card--interactive {
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.card--interactive:hover {
+  border-color: var(--color-line-strong);
+  background: #131c2d;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+}
+
+.card--interactive:focus-within {
+  border-color: var(--color-plan);
+}
+
+.card.is-selected {
+  border-color: var(--color-violet);
+  background: #150f2b;
+  box-shadow: 0 0 0 1px var(--color-violet), var(--shadow-violet);
+}

@@ -1,0 +1,106 @@
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-text);
+  --btn-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.btn--lg {
+  min-height: 3.25rem; /* 52 */
+  padding: 0 var(--space-6);
+  font-size: 1.0625rem;
+}
+
+.btn__icon {
+  display: inline-flex;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.btn__icon svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* Primary: violet fill */
+.btn--primary {
+  --btn-bg: var(--color-violet);
+  --btn-fg: #fff;
+  --btn-border: var(--color-violet);
+}
+.btn--primary:hover {
+  --btn-bg: var(--color-violet-hover);
+  --btn-border: var(--color-violet-hover);
+  box-shadow: var(--shadow-violet);
+}
+.btn--primary:active {
+  --btn-bg: var(--color-violet-press);
+}
+
+/* Secondary: hairline outline */
+.btn--secondary {
+  --btn-bg: rgb(8 11 20 / 0.55);
+  --btn-border: var(--color-line-strong);
+}
+.btn--secondary:hover {
+  --btn-bg: var(--color-surface-2);
+  --btn-border: var(--color-plan);
+}
+.btn--secondary:active {
+  --btn-bg: var(--color-surface-3);
+}
+
+/* Ghost: text only */
+.btn--ghost {
+  padding-inline: var(--space-3);
+  --btn-fg: var(--color-text-muted);
+}
+.btn--ghost:hover {
+  --btn-fg: var(--color-text);
+  --btn-bg: var(--color-surface);
+}
+
+.btn:hover .btn__icon:last-child {
+  transform: translateX(3px);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  --btn-bg: var(--color-surface);
+  --btn-fg: var(--color-text-subtle);
+  --btn-border: var(--color-line);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+.btn:disabled .btn__icon {
+  transform: none;
+}
