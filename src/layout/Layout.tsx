@@ -1,8 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate, useOutlet } from 'react-router';
+import { useLocation, useOutlet } from 'react-router';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { LanguageProvider } from '../i18n/LanguageProvider';
-import { LANG_STORAGE_KEY } from '../i18n/routes';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { SkipLink } from './SkipLink';
@@ -16,29 +15,10 @@ function FrozenOutlet() {
   return frozen;
 }
 
-function useRememberedLanguage() {
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const checked = useRef(false);
-  useEffect(() => {
-    if (checked.current) return;
-    checked.current = true;
-    let stored: string | null;
-    try {
-      stored = localStorage.getItem(LANG_STORAGE_KEY);
-    } catch {
-      stored = null;
-    }
-    // Only the bare root redirects: shared Turkish deep links stay as they are.
-    if (pathname === '/' && stored === 'en') navigate('/en', { replace: true });
-  }, [navigate, pathname]);
-}
-
 export function Layout() {
   const location = useLocation();
   const reduce = useReducedMotion();
   const firstRender = useRef(true);
-  useRememberedLanguage();
 
   const onExitComplete = () => {
     window.scrollTo(0, 0);

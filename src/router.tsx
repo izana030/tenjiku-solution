@@ -20,4 +20,7 @@ const children: RouteObject[] = ROUTE_ORDER.flatMap((key) => {
 });
 children.push({ path: '*', element: <NotFound /> });
 
-export const router = createBrowserRouter([{ element: <Layout />, children }]);
+/** Created after the language redirect in main.tsx so the router starts on the final URL. */
+export function createAppRouter() {
+  return createBrowserRouter([{ element: <Layout />, children }]);
+}

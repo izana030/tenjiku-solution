@@ -106,7 +106,8 @@ let count = 0;
 for (const key of ROUTE_ORDER) {
   for (const lang of ['tr', 'en']) {
     const path = ROUTES[key][lang];
-    const file = path === '/' ? join(DIST, 'index.html') : join(DIST, path.slice(1), 'index.html');
+    // /cihazlar -> cihazlar.html: static hosts (Cloudflare Pages, Netlify) serve it at the clean URL without a redirect
+    const file = path === '/' ? join(DIST, 'index.html') : join(DIST, `${path.slice(1)}.html`);
     await write(file, head(lang, key));
     count++;
   }

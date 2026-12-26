@@ -9,7 +9,20 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/controls.css';
-import { router } from './router';
+import { createAppRouter } from './router';
+import { LANG_STORAGE_KEY } from './i18n/routes';
+
+// A visitor who chose English lands on /en when opening the bare root.
+// Runs before the router starts; shared Turkish deep links are left as they are.
+try {
+  if (window.location.pathname === '/' && localStorage.getItem(LANG_STORAGE_KEY) === 'en') {
+    window.history.replaceState(null, '', '/en' + window.location.search + window.location.hash);
+  }
+} catch {
+  /* storage blocked: stay on the Turkish default */
+}
+
+const router = createAppRouter();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
