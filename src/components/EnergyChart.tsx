@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import './EnergyChart.css';
 
 interface EnergyChartProps {
@@ -16,8 +16,6 @@ interface EnergyChartProps {
   locale: string;
 }
 
-const W = 480;
-const H = 200;
 const PAD = { top: 26, right: 8, bottom: 24, left: 34 };
 
 /** Single-series hourly bar chart: thin rounded bars, recessive grid, hover tooltip, table view. */
@@ -33,6 +31,17 @@ export function EnergyChart({
   locale,
 }: EnergyChartProps) {
   const [hover, setHover] = useState<number | null>(null);
+  const plotRef = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(480);
+  // Draw in real pixels so labels keep their size at every width.
+  useEffect(() => {
+    const el = plotRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setW(Math.max(260, Math.round(entry.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const H = compact ? 200 : W > 640 ? 280 : 220;
   const [showTable, setShowTable] = useState(false);
   const tableId = useId();
 
@@ -50,7 +59,7 @@ export function EnergyChart({
 
   return (
     <figure className={`energy-chart${compact ? ' energy-chart--compact' : ''}`}>
-      <div className="energy-chart__plot" onPointerLeave={() => setHover(null)}>
+      <div ref={plotRef} className="energy-chart__plot" onPointerLeave={() => setHover(null)}>
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="energy-chart__svg">
           {ticks.map((t) => (
             <g key={t}>
@@ -93,7 +102,7 @@ export function EnergyChart({
               {highlightLabel}
             </text>
           )}
-          {[0, 6, 12, 18, 23].map((h) => (
+          {(W < 360 ? [0, 12, 23] : [0, 6, 12, 18, 23]).map((h) => (
             <text key={h} className="energy-chart__axis" x={PAD.left + h * slot + slot / 2} y={H - 6} textAnchor="middle">
               {String(h).padStart(2, '0')}
             </text>

@@ -124,7 +124,7 @@ export function EnergyInstrument() {
     <div className="instrument instrument--energy">
       <div className="instrument__head">
         <span className="instrument__label">{fe.demoLabel}</span>
-        <span className="instrument__tag">{fe.sample}</span>
+        <span className="tag">{fe.sample}</span>
       </div>
       <EnergyChart
         data={SAMPLE_DAY_KWH}

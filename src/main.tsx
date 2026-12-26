@@ -8,6 +8,7 @@ import '@fontsource/jetbrains-mono/latin-ext-400.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
+import './styles/controls.css';
 import { router } from './router';
 
 createRoot(document.getElementById('root')!).render(
