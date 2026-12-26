@@ -45,8 +45,8 @@ const tr = {
     ctaSecondary: 'Cihazları keşfet',
     scene: {
       label: 'İnteraktif 3D akıllı ev modeli',
-      hint: 'Sürükleyerek çevirin, yakınlaştırmak için kaydırın veya iki parmak kullanın.',
-      hintTouch: 'Çevirmek için sürükleyin',
+      hint: 'Modeli incelemek için sürükleyerek çevirin.',
+      hintTouch: 'Modeli çevirmek için yatay sürükleyin.',
       modeGroup: 'Sahne modu',
       modes: { home: 'Ev', night: 'Gece', off: 'Kapalı' },
       modeDescriptions: {
@@ -340,8 +340,8 @@ const en: Dict = {
     ctaSecondary: 'Explore devices',
     scene: {
       label: 'Interactive 3D smart home model',
-      hint: 'Drag to rotate, scroll or pinch to zoom.',
-      hintTouch: 'Drag to rotate',
+      hint: 'Drag to rotate and inspect the model.',
+      hintTouch: 'Drag sideways to rotate the model.',
       modeGroup: 'Scene mode',
       modes: { home: 'Home', night: 'Night', off: 'Off' },
       modeDescriptions: {

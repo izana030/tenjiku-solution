@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { ArrowRight, Check, Cpu, Hand, Radar, SlidersHorizontal, Zap } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
 import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
@@ -28,6 +29,7 @@ export default function Home() {
   useSeo('home');
   const { t, href } = useI18n();
   const reduce = usePrefersReducedMotion();
+  const coarse = useMediaQuery('(pointer: coarse)');
   const [mode, setMode] = useState<SceneMode>(() => readStoredSceneMode());
   const h = t.home;
 
@@ -98,7 +100,7 @@ export default function Home() {
             </p>
             <p className="hero__hint">
               <Hand size={16} aria-hidden="true" />
-              <span>{h.scene.hint}</span>
+              <span>{coarse ? h.scene.hintTouch : h.scene.hint}</span>
             </p>
           </div>
         </div>
