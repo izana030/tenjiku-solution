@@ -279,10 +279,8 @@ const tr = {
     code: '404',
     title: 'Aradığınız oda bulunamadı.',
     text: 'Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Ana sayfaya dönerek evi baştan gezebilirsiniz.',
-    otherTitle: 'The room you are looking for could not be found.',
-    otherText: 'The page you are looking for may have moved or never existed. Head back home to continue.',
     button: 'Ana sayfaya dön',
-    planAlt: 'Bir dairenin kat planı; odalardan biri kesik çizgilerle çizilmiş ve boş bırakılmış.',
+    planAlt: 'Evin altı odalı kat planı; evin dışında mor kesik çizgilerle çizilmiş, ortasında soru işareti olan hayali bir oda.',
   },
 };
 
@@ -567,10 +565,8 @@ const en: Dict = {
     code: '404',
     title: 'The room you are looking for could not be found.',
     text: 'The page you are looking for may have moved or never existed. Head back home to continue.',
-    otherTitle: 'Aradığınız oda bulunamadı.',
-    otherText: 'Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Ana sayfaya dönerek devam edebilirsiniz.',
     button: 'Back to homepage',
-    planAlt: 'A floor plan of a flat; one of the rooms is drawn with dashed lines and left empty.',
+    planAlt: 'The six-room floor plan of the house; outside it, an imaginary room drawn in dashed violet lines with a question mark in the middle.',
   },
 };
 

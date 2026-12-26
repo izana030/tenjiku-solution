@@ -11,8 +11,6 @@ interface FloorPlanProps {
   interactive?: boolean;
   onToggle?: (id: RoomId) => void;
   toggleLabel?: (room: string, on: boolean) => string;
-  /** A room drawn as missing (404 page). */
-  missing?: RoomId;
   /** Accessible description; without it the plan is decorative. */
   title?: string;
   /** Extra visual layers placed in plan coordinates (device effects). */
@@ -36,7 +34,6 @@ export function FloorPlan({
   interactive = false,
   onToggle,
   toggleLabel,
-  missing,
   title,
   children,
   loading = 'lazy',
@@ -52,7 +49,7 @@ export function FloorPlan({
 
       {ROOMS.map((r) => {
         const l = lights[r.id];
-        const on = l.on && r.id !== missing;
+        const on = l.on;
         const inset = `inset(${(r.y / PLAN_H) * 100}% ${((PLAN_W - r.x - r.w) / PLAN_W) * 100}% ${((PLAN_H - r.y - r.h) / PLAN_H) * 100}% ${(r.x / PLAN_W) * 100}%)`;
         return (
           <img
@@ -71,12 +68,6 @@ export function FloorPlan({
         );
       })}
 
-      {missing && (
-        <div className="floorplan__missing" style={planBox(...rectOf(missing))} aria-hidden="true">
-          <span>?</span>
-        </div>
-      )}
-
       {children && (
         <div className="floorplan__layers" aria-hidden="true">
           {children}
@@ -84,7 +75,7 @@ export function FloorPlan({
       )}
 
       <div className="floorplan__labels" aria-hidden="true">
-        {ROOMS.filter((r) => r.id !== missing).map((r) => {
+        {ROOMS.map((r) => {
           const on = lights[r.id].on;
           return (
             <span key={r.id} className={`floorplan__label${on ? ' is-on' : ''}`} style={{ left: `${((r.x + 6) / PLAN_W) * 100}%`, top: `${((r.y + r.h - 6) / PLAN_H) * 100}%` }}>
@@ -115,9 +106,4 @@ export function FloorPlan({
       )}
     </div>
   );
-}
-
-function rectOf(id: RoomId): [number, number, number, number] {
-  const r = ROOMS.find((room) => room.id === id)!;
-  return [r.x, r.y, r.w, r.h];
 }

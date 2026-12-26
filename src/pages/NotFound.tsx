@@ -17,9 +17,8 @@ const LIGHTS: RoomLights = {
 
 export default function NotFound() {
   useSeo('notFound');
-  const { t, lang, href } = useI18n();
+  const { t, href } = useI18n();
   const n = t.notFound;
-  const other = lang === 'tr' ? 'en' : 'tr';
 
   return (
     <div className="container not-found">
@@ -30,16 +29,19 @@ export default function NotFound() {
           </p>
           <h1 className="not-found__title">{n.title}</h1>
           <p className="not-found__text">{n.text}</p>
-          <div className="not-found__other" lang={other}>
-            <p className="not-found__other-title">{n.otherTitle}</p>
-            <p>{n.otherText}</p>
-          </div>
           <Button to={href('home')} size="lg" icon={<HomeIcon />} iconPosition="start">
             {n.button}
           </Button>
         </div>
         <div className="not-found__plan span-6">
-          <FloorPlan lights={LIGHTS} roomNames={t.dashboard.rooms} missing="bath" title={n.planAlt} loading="eager" />
+          {/* the six rooms stay; the page you asked for is an imaginary room outside the house */}
+          <div className="ghost-plan" role="img" aria-label={n.planAlt}>
+            <FloorPlan lights={LIGHTS} roomNames={t.dashboard.rooms} loading="eager" />
+            <span className="ghost-plan__link" aria-hidden="true" />
+            <span className="ghost-plan__room" aria-hidden="true">
+              <span>?</span>
+            </span>
+          </div>
         </div>
       </div>
     </div>

@@ -35,22 +35,6 @@
   max-width: 48ch;
 }
 
-.not-found__other {
-  display: grid;
-  gap: var(--space-1);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-line-strong);
-  color: var(--color-text-subtle);
-  font-size: var(--fs-small);
-  max-width: 48ch;
-}
-
-.not-found__other-title {
-  font-family: var(--font-display);
-  font-size: var(--fs-body);
-  color: var(--color-text-muted);
-}
-
 .not-found__plan {
   position: relative;
 }
@@ -60,4 +44,50 @@
   .not-found__plan {
     grid-column: 7 / span 6;
   }
+}
+
+/* Plan widened to 510 × 260 units: house 0–400, imaginary room outside at x 410–498, y 48–176. */
+.ghost-plan {
+  position: relative;
+  aspect-ratio: 510 / 260;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #050714;
+}
+
+.ghost-plan .floorplan {
+  width: calc(400 / 510 * 100%);
+  border-radius: 0;
+}
+
+.ghost-plan__room {
+  position: absolute;
+  left: calc(410 / 510 * 100%);
+  width: calc(88 / 510 * 100%);
+  top: calc(48 / 260 * 100%);
+  height: calc(128 / 260 * 100%);
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--color-violet-text);
+  border-radius: 4px;
+  background: rgb(124 58 237 / 0.08);
+}
+
+.ghost-plan__room span {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  line-height: 1;
+  color: var(--color-violet-text);
+}
+
+/* dashed threshold from the bedroom wall to the imaginary room */
+.ghost-plan__link {
+  position: absolute;
+  left: calc(390 / 510 * 100%);
+  width: calc(20 / 510 * 100%);
+  top: calc(100 / 260 * 100%);
+  height: calc(24 / 260 * 100%);
+  border-top: 2px dashed var(--color-violet-text);
+  border-bottom: 2px dashed var(--color-violet-text);
+  opacity: 0.8;
 }

@@ -3,6 +3,7 @@ import { ArrowRight, Check, X } from 'lucide-react';
 import type { Device } from '../../data/devices';
 import { useI18n } from '../../i18n/context';
 import { StatusPill } from '../../components/StatusPill';
+import { ProductSpin } from './ProductSpin';
 import { Button } from '../../components/Button';
 
 interface DeviceDetailProps {
@@ -21,7 +22,7 @@ export const DeviceDetail = forwardRef<HTMLHeadingElement, DeviceDetailProps>(fu
   return (
     <div className="device-detail">
       <div className="device-detail__art">
-        <img src={`/images/devices/${device.id}.webp`} alt={device.name[lang]} width={800} height={600} decoding="async" />
+        <ProductSpin id={device.id} alt={device.name[lang]} />
         {onClose && (
           <button type="button" className="device-detail__close" aria-label={d.close} onClick={onClose}>
             <X aria-hidden="true" />

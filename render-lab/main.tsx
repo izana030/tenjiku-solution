@@ -1,7 +1,7 @@
 /* Render lab entry: /render-lab/?shot=product:<id> | scene:<name> | plan:<variant> */
 import { createRoot } from 'react-dom/client';
 import { Canvas, useThree } from '@react-three/fiber';
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import * as THREE from 'three';
 import { Ready, Studio, useProductMats } from './kit';
 import { PRODUCTS } from './products';
@@ -19,15 +19,32 @@ function LookAt({ target }: { target: V3 }) {
   return null;
 }
 
+declare global {
+  interface Window {
+    __setAngle?: (deg: number) => void;
+  }
+}
+
+/** Product on the studio sweep; the model turns about Y for turntable frames (window.__setAngle). */
 function Product({ id }: { id: string }) {
   const shot = PRODUCTS[id];
   const m = useProductMats();
+  const [angle, setAngle] = useState(0);
+  useEffect(() => {
+    window.__setAngle = (deg) => {
+      window.__renderReady = false;
+      setAngle(deg);
+    };
+  }, []);
   return (
     <>
       <LookAt target={shot.target} />
       <Studio shadowScale={shot.shadowScale ?? 6} floorY={shot.floorY ?? 0}>
-        <shot.Model m={m} />
+        <group rotation={[0, (angle * Math.PI) / 180, 0]}>
+          <shot.Model m={m} />
+        </group>
       </Studio>
+      <Ready key={angle} frames={6} />
     </>
   );
 }
@@ -42,7 +59,6 @@ function App() {
     return (
       <Canvas shadows="soft" dpr={2} gl={glOpts} camera={{ position: p.camera, fov: p.fov ?? 30 }}>
         <Product id={name} />
-        <Ready />
       </Canvas>
     );
   }
