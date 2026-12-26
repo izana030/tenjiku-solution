@@ -34,10 +34,10 @@ export function LanguageSwitcher({ onSwitch }: { onSwitch?: () => void }) {
             aria-current={active ? 'true' : undefined}
             hrefLang={o.code}
             lang={o.code}
-            aria-label={o.name}
             onClick={() => remember(o.code)}
           >
             {o.short}
+            <span className="visually-hidden"> — {o.name}</span>
           </Link>
         );
       })}

@@ -25,7 +25,9 @@
 
 .site-main {
   display: block;
-  min-height: 70vh;
+  /* keeps the footer below the fold while a page chunk loads (no layout shift) */
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .site-main:focus {

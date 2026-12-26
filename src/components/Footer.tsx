@@ -15,8 +15,9 @@ export function Footer() {
       <div className="container">
         <div className="grid site-footer__grid">
           <div className="site-footer__brand span-5">
-            <Link to={href('home')} className="site-footer__logo" aria-label={t.common.homeLink}>
+            <Link to={href('home')} className="site-footer__logo">
               <Logo subLabel={t.common.brandSub} />
+              <span className="visually-hidden"> — {t.common.homeLink}</span>
             </Link>
             <p className="site-footer__slogan">{t.common.slogan}</p>
             <p className="site-footer__about">{t.common.footer.about}</p>

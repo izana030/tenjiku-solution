@@ -18,7 +18,6 @@ export function DeviceCard({ device, selected, onSelect }: DeviceCardProps) {
       type="button"
       className={`device-card${selected ? ' is-selected' : ''}`}
       aria-pressed={selected}
-      aria-controls="device-detail"
       onClick={(e) => onSelect(device.id, e.currentTarget)}
     >
       <span className="device-card__art">

@@ -14,7 +14,7 @@ const tr = {
     },
     menuOpen: 'Menüyü aç',
     menuClose: 'Menüyü kapat',
-    homeLink: 'TENJIKU SOLUTION Smart Home ana sayfa',
+    homeLink: 'ana sayfa',
     lang: {
       label: 'Dil seçimi',
       tr: 'Türkçe',
@@ -310,7 +310,7 @@ const en: Dict = {
     },
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
-    homeLink: 'TENJIKU SOLUTION Smart Home homepage',
+    homeLink: 'homepage',
     lang: {
       label: 'Language',
       tr: 'Türkçe',

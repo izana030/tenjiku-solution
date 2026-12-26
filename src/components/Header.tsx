@@ -77,8 +77,9 @@ export function Header() {
       className={`site-header${scrolled || open ? ' is-solid' : ''}${open ? ' is-open' : ''}`}
     >
       <div className="container site-header__bar">
-        <Link to={href('home')} className="site-header__logo" aria-label={t.common.homeLink}>
+        <Link to={href('home')} className="site-header__logo">
           <Logo subLabel={t.common.brandSub} />
+          <span className="visually-hidden"> — {t.common.homeLink}</span>
         </Link>
 
         {isDesktop && <Navigation variant="bar" />}
